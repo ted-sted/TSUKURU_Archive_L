@@ -1362,9 +1362,33 @@
       `).join('');
     }
 
+    function getTargetKeyFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const goParam = params.get('go');
+      if (goParam) {
+        return { source: 'query', key: goParam.trim().toLowerCase() };
+      }
+      const hashKey = window.location.hash.replace(/^#/, '').trim().toLowerCase();
+      if (hashKey) {
+        return { source: 'hash', key: hashKey };
+      }
+      return null;
+    }
+
+    function scrollToElementWithDelay(elementId) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      setTimeout(() => {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 150);
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
+      const initialNav = getTargetKeyFromUrl();
+      const initialStoryIdx = initialNav ? STORIES.findIndex(s => s.id === initialNav.key) : -1;
+
       initHero();
-      selectStory(0, false);
+      selectStory(initialStoryIdx !== -1 ? initialStoryIdx : 0, false);
       initCharts();
       initTimeline();
       initCareerList();
@@ -1458,6 +1482,22 @@
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
 
       if (window.lucide) lucide.createIcons();
+
+      if (initialNav) {
+        if (initialStoryIdx !== -1) {
+          scrollToElementWithDelay('feature-story');
+        } else if (initialNav.source === 'query' && initialNav.key === 'match') {
+          scrollToElementWithDelay('match');
+        }
+      }
+
+      window.addEventListener('hashchange', () => {
+        const hashKey = window.location.hash.replace(/^#/, '').trim().toLowerCase();
+        const storyIdx = STORIES.findIndex(s => s.id === hashKey);
+        if (storyIdx !== -1) {
+          selectStory(storyIdx, true);
+        }
+      });
     });
   </script>
 </body>
