@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="assets/images/favicon.ico" sizes="any" />
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" sizes="180x180" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ted-sted.github.io/TSUKURU_Archive_L/" />
+  <meta property="og:title" content="『つくる』の軌跡 — 成分表示 | 手塚 悟（てのじ）" />
+  <meta property="og:description" content="洋食の厨房から、IT、板金町工場、ATM導入、糸鋸木工、照明開発などを経て、2026年より屋号「てのじ」を再始動。9業種・42年の仕事と物語をまとめた小さな雑誌。" />
+  <meta property="og:image" content="https://ted-sted.github.io/TSUKURU_Archive_L/assets/images/ogp_tsukuru.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://ted-sted.github.io/TSUKURU_Archive_L/assets/images/ogp_tsukuru.png" />
+  <title>『つくる』の軌跡 — 成分表示 | 手塚 悟（てのじ）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --paper: #F4F0E8;
+      --paper-light: #FAF8F3;
+      --paper-tint: #EAE4D7;
+      --ink: #181614;
+      --ink-sub: #4F4A43;
+      --ink-muted: #7C756B;
+      --rule: #181614;
+      --rule-soft: #CFC7B8;
+      --vermilion: #B84B27;
+      --indigo: #1D3549;
+    }
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Noto Sans JP', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .font-serif-jp {
+      font-family: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+    }
+    .font-mono-spec {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .vertical-rl {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+    }
+    @media (max-width: 767px) {
+      .vertical-rl-md {
+        writing-mode: horizontal-tb;
+      }
+    }
+    @media (min-width: 768px) {
+      .vertical-rl-md {
+        writing-mode: vertical-rl;
+        text-orientation: upright;
+      }
+    }
+    .zine-photo-slot {
+      background-color: #EBE6DC;
+      background-image:
+        linear-gradient(rgba(24, 22, 20, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(24, 22, 20, 0.05) 1px, transparent 1px);
+      background-size: 18px 18px;
+      border: 1px solid #181614;
+    }
+    .story-prose p {
+      margin-bottom: 1.55em;
+      line-height: 2.05;
+      font-size: 1.03rem;
+      color: #1F1D1A;
+      text-align: justify;
+    }
+    .story-prose p:last-child {
+      margin-bottom: 0;
+    }
+    .chapter-btn-active {
+      background-color: #181614;
+      color: #FAF8F3;
+    }
+    .chapter-btn-inactive {
+      background-color: transparent;
+      color: #181614;
+    }
+    .chapter-btn-inactive:hover {
+      background-color: #EAE4D7;
+    }
+    .toast-enter {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .toast-exit {
+      transform: translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#181614] selection:text-[#FAF8F3]">
+
+  <!-- Magazine Top Masthead Strip -->
+  <header class="sticky top-0 z-40 bg-[#F4F0E8]/95 backdrop-blur-xs border-b border-[#CFC7B8]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 shrink-0 group">
+        <span class="font-mono-spec text-[11px] font-semibold tracking-widest bg-[#181614] text-[#FAF8F3] px-2 py-0.5">NO.01</span>
+        <span class="font-serif-jp font-bold text-base sm:text-lg tracking-wider text-[#181614] group-hover:text-[#B84B27] transition-colors">『つくる』の軌跡</span>
+        <span class="font-mono-spec text-[10px] tracking-widest text-[#7C756B] hidden sm:inline uppercase">SATORU TEDUKA / TE-NOJI</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-medium tracking-wider text-[#4F4A43]">
+        <a href="#feature-story" class="hover:text-[#B84B27] transition-colors">01 巻頭特集</a>
+        <a href="#other-stories" class="hover:text-[#B84B27] transition-colors">02 特別企画</a>
+        <a href="#services" class="hover:text-[#B84B27] transition-colors">03 てのじの仕事</a>
+        <a href="#archive" class="hover:text-[#B84B27] transition-colors">04 図解・全成分</a>
+        <a href="#match" class="hover:text-[#B84B27] transition-colors">05 巻末付録</a>
+        <a id="nav-linkedin-btn" href="https://www.linkedin.com/in/satoru-teduka/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#181614] text-[#FAF8F3] font-mono-spec text-[11px] tracking-wider hover:bg-[#B84B27] transition-colors">
+          <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+          <span>LINKEDIN</span>
+        </a>
+      </nav>
+
+      <button id="mobile-menu-btn" type="button" aria-label="目次を開く" class="md:hidden px-2.5 py-1.5 border border-[#CFC7B8] text-xs font-mono-spec tracking-wider text-[#181614]">
+        INDEX
+      </button>
+    </div>
+
+    <!-- Mobile Index Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-[#CFC7B8] bg-[#FAF8F3] px-4 py-4 space-y-2 text-sm font-serif-jp">
+      <a href="#feature-story" class="mobile-nav-link flex justify-between py-2 border-b border-[#E6DFD3]"><span>01 巻頭特集：一枚の板から、灯りができるまで</span><span class="font-mono-spec text-xs text-[#7C756B]">P.01</span></a>
+      <a href="#other-stories" class="mobile-nav-link flex justify-between py-2 border-b border-[#E6DFD3]"><span>02 特別企画：ATMとカリフォルニアロール</span><span class="font-mono-spec text-xs text-[#7C756B]">P.06</span></a>
+      <a href="#services" class="mobile-nav-link flex justify-between py-2 border-b border-[#E6DFD3]"><span>03 いま相談できること（屋号：てのじ）</span><span class="font-mono-spec text-xs text-[#7C756B]">P.08</span></a>
+      <a href="#archive" class="mobile-nav-link flex justify-between py-2 border-b border-[#E6DFD3]"><span>04 図解・全成分アーカイブ＆年表</span><span class="font-mono-spec text-xs text-[#7C756B]">P.10</span></a>
+      <a href="#match" class="mobile-nav-link flex justify-between py-2 border-b border-[#E6DFD3]"><span>05 巻末付録：成分相性診断＆付録ラジオ</span><span class="font-mono-spec text-xs text-[#7C756B]">P.14</span></a>
+      <a id="mobile-linkedin-btn" href="https://www.linkedin.com/in/satoru-teduka/" target="_blank" rel="noopener noreferrer" class="mobile-nav-link block text-center w-full mt-3 py-2.5 bg-[#181614] text-[#FAF8F3] font-mono-spec text-xs tracking-widest hover:bg-[#B84B27] transition-colors">
+        LINKEDIN でつながる
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- COVER SPREAD (Asymmetric Indie Magazine Cover) -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-16 md:pt-12 md:pb-24">
+      <!-- Top Issue Metadata Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-8 border-b border-[#CFC7B8] font-mono-spec text-[11px] tracking-widest text-[#4F4A43] uppercase">
+        <span>INDEPENDENT WORK MAGAZINE / VOL.01</span>
+        <span>EST. 1984.04.01 — PRESENT</span>
+        <span class="text-[#B84B27] font-semibold">SATORU TEDUKA / てのじ</span>
+      </div>
+
+      <!-- Main Cover Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-0 items-stretch">
+        <!-- Col 1: Vertical Japanese Title Column -->
+        <div class="md:col-span-3 md:border-r border-[#D6CFC2] md:pr-6 flex flex-col justify-between">
+          <div class="flex md:justify-center">
+            <h1 class="vertical-rl-md font-serif-jp text-3xl sm:text-4xl md:text-[2.6rem] font-extrabold tracking-[0.14em] leading-[1.6] text-[#181614]">
+              『つくる』で、<br />暮らしをしなやかに。
+            </h1>
+          </div>
+          <div class="mt-6 md:mt-10 pt-4 border-t border-[#D6CFC2] space-y-2.5">
+            <div class="flex items-center gap-3">
+              <img src="assets/img/profile_teduka.jpg" alt="手塚 悟のプロフィール写真" class="w-14 h-14 object-cover object-top shrink-0" />
+              <div>
+                <p class="font-mono-spec text-[10px] tracking-widest text-[#7C756B] uppercase">EDITOR &amp; MAKER</p>
+                <p class="font-serif-jp text-lg font-bold text-[#181614] leading-tight">手塚 悟</p>
+                <p class="font-mono-spec text-[11px] text-[#4F4A43]">Satoru TEDUKA</p>
+              </div>
+            </div>
+            <p class="text-xs text-[#4F4A43] leading-relaxed">
+              洋食の厨房から、IT黎明期、板金町工場、ATM導入、糸鋸木工、照明開発などを経て、2026年1月より糸鋸時代につけた屋号「てのじ」で改めて独立稼働中。
+            </p>
+          </div>
+        </div>
+
+        <!-- Col 2: Center Hero Photo Frame + Editorial Lead -->
+        <div class="md:col-span-5 md:px-7 md:border-r border-[#D6CFC2] flex flex-col justify-between gap-6">
+          <!-- Strong Cover Visual (Real Photo: Edited DSCN2057) -->
+          <figure class="bg-[#181614] overflow-hidden">
+            <img src="assets/img/cover_lamp.jpg" alt="一枚の杉板から糸鋸で切り出して組上げた木製ランプシェードの点灯写真" class="w-full h-[320px] sm:h-[360px] object-cover" />
+            <figcaption class="px-3.5 py-2 bg-[#FAF8F3] flex items-center justify-between font-mono-spec text-[10px] tracking-wider text-[#4F4A43]">
+              <span>FIG. 00 — 糸鋸で切り出した木製ランプシェード</span>
+              <span class="text-[#B84B27] font-semibold">COVER</span>
+            </figcaption>
+          </figure>
+
+          <!-- Magazine Table of Contents Strip -->
+          <div class="space-y-3">
+            <p class="font-mono-spec text-[10px] tracking-widest uppercase text-[#B84B27] font-semibold">IN THIS ISSUE / 本号の読みどころ</p>
+            <ul class="space-y-2 text-sm font-serif-jp border-t border-[#CFC7B8] pt-3">
+              <li class="flex items-baseline justify-between gap-3">
+                <a href="#feature-story" class="hover:text-[#B84B27] transition-colors font-semibold">特集：一枚の板から、灯りができるまで（全5話）</a>
+                <span class="font-mono-spec text-[11px] text-[#7C756B] shrink-0">P.01</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-3">
+                <a href="#other-stories" class="hover:text-[#B84B27] transition-colors">寄稿：カリフォルニアロールという『ものづくり』</a>
+                <span class="font-mono-spec text-[11px] text-[#7C756B] shrink-0">P.06</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-3">
+                <a href="#services" class="hover:text-[#B84B27] transition-colors">案内：店舗まるごと整える！屋号「てのじ」</a>
+                <span class="font-mono-spec text-[11px] text-[#7C756B] shrink-0">P.08</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-3">
+                <a href="#match" class="hover:text-[#B84B27] transition-colors">付録：あなたとの成分相性テスト＆AIラジオ</a>
+                <span class="font-mono-spec text-[11px] text-[#7C756B] shrink-0">P.14</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Col 3: Nutrition / Spec Box -->
+        <div class="md:col-span-4 md:pl-7 flex flex-col justify-between gap-6">
+          <div class="border border-[#CFC7B8] bg-[#FAF8F3] p-5">
+            <div class="border-b-2 border-[#181614] pb-2 mb-3">
+              <p class="font-mono-spec text-[10px] tracking-widest uppercase text-[#4F4A43]">INGREDIENTS LABEL</p>
+              <div class="flex items-baseline justify-between">
+                <h2 class="font-serif-jp text-2xl font-extrabold tracking-wide text-[#181614]">成分表示</h2>
+                <span class="font-mono-spec text-[11px] font-semibold">100% REAL</span>
+              </div>
+            </div>
+
+            <div class="divide-y divide-[#E6DFD3] text-xs">
+              <div class="py-2 flex justify-between items-baseline">
+                <span class="font-medium text-[#4F4A43]">名称</span>
+                <span class="font-bold text-[#181614]">手塚 悟（屋号：てのじ）</span>
+              </div>
+              <div class="py-2 flex justify-between items-baseline">
+                <span class="font-medium text-[#4F4A43]">現在の形態</span>
+                <span class="font-bold text-[#B84B27]">業務委託・個人（2026.01〜）</span>
+              </div>
+              <div class="py-2 flex justify-between items-baseline">
+                <span class="font-medium text-[#4F4A43]">原材料（経歴）</span>
+                <span class="font-mono-spec font-semibold text-[#181614]">9業種 ＋ 独立</span>
+              </div>
+              <div class="py-3">
+                <div class="flex justify-between items-baseline">
+                  <span class="font-medium text-[#4F4A43]">累計稼働日数</span>
+                  <div>
+                    <span id="hero-days-counter" class="font-mono-spec text-2xl font-bold text-[#181614]">15,596</span>
+                    <span class="font-bold ml-0.5">日</span>
+                  </div>
+                </div>
+                <p id="hero-duration-sub" class="font-mono-spec text-[10px] text-[#7C756B] text-right mt-0.5">1984.04.01 〜 現在（42年8ヶ月）</p>
+              </div>
+              <div class="py-2 flex justify-between items-baseline">
+                <span class="font-medium text-[#4F4A43]">味の方向性</span>
+                <span class="font-serif-jp font-bold text-[#181614]">Like a California Roll</span>
+              </div>
+            </div>
+
+            <!-- Ink Strip Bar -->
+            <div class="mt-4 pt-3 border-t border-[#CFC7B8]">
+              <p class="font-mono-spec text-[9px] uppercase tracking-widest text-[#4F4A43] mb-1.5">CAREER SPECTRUM / 1984 → 2026</p>
+              <div id="hero-color-bar" class="h-3.5 w-full flex"></div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <a href="#feature-story" class="w-full py-3.5 px-4 bg-[#181614] text-[#FAF8F3] text-xs font-mono-spec tracking-widest uppercase flex items-center justify-between hover:bg-[#B84B27] transition-colors">
+              <span>READ FEATURE STORY（全5話）</span>
+              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#match" class="w-full py-3 px-4 border border-[#CFC7B8] bg-[#FAF8F3] text-[#181614] text-xs font-mono-spec tracking-widest uppercase flex items-center justify-between hover:bg-[#EAE4D7] transition-colors">
+              <span>成分相性テストをためす</span>
+              <i data-lucide="sparkles" class="w-4 h-4 text-[#B84B27]"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: FEATURE STORY (Magazine Spread Layout) -->
+    <section id="feature-story" class="bg-[#FAF8F3] py-16 md:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <!-- Section Kicker Bar -->
+        <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#CFC7B8] pb-3 mb-10">
+          <div class="flex items-baseline gap-3">
+            <span class="font-mono-spec text-xs font-bold bg-[#B84B27] text-[#FAF8F3] px-2 py-0.5">01</span>
+            <span class="font-mono-spec text-xs tracking-widest uppercase text-[#4F4A43]">FEATURE STORY / 巻頭特集・全5話</span>
+          </div>
+          <button id="copy-story-url-btn" type="button" class="inline-flex items-center gap-1.5 font-mono-spec text-[11px] tracking-wider text-[#181614] bg-[#F4F0E8] border border-[#D6CFC2] px-3 py-1 hover:bg-[#181614] hover:text-[#FAF8F3] hover:border-[#181614] transition-colors">
+            <i data-lucide="link-2" class="w-3.5 h-3.5"></i>
+            <span>この記事のURLをコピー</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Left Sticky Chapter Index -->
+          <aside class="lg:col-span-4 lg:sticky lg:top-20 space-y-6">
+            <div>
+              <h2 class="font-serif-jp text-2xl sm:text-3xl font-extrabold leading-snug text-[#181614]">
+                一枚の板から、<br />灯りができるまで。
+              </h2>
+              <p class="text-xs text-[#4F4A43] leading-relaxed mt-3">
+                父の糸鋸仕事から始まり、立体照明の閃き、町工場の外向き改革、そして「デコランタンおぢさん」誕生までの実録連載。
+              </p>
+            </div>
+
+            <!-- Magazine Index List -->
+            <div id="story-tabs" class="border-t border-b border-[#CFC7B8] divide-y divide-[#E6DFD3]" role="tablist" aria-label="巻頭特集の章立て"></div>
+
+            <!-- Sidebar Callout -->
+            <div class="p-4 bg-[#F4F0E8] space-y-2.5">
+              <p class="font-mono-spec text-[10px] tracking-widest uppercase text-[#B84B27] font-semibold">NOW / いまの活動</p>
+              <p class="text-xs text-[#181614] leading-relaxed">
+                この実体験がいま、屋号「てのじ」の店舗まるごと支援やものづくり伴走に生きています。
+              </p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <a href="#services" class="text-[11px] font-mono-spec underline underline-offset-4 text-[#181614] hover:text-[#B84B27]">相談できること →</a>
+                <a href="https://www.linkedin.com/in/satoru-teduka/" target="_blank" rel="noopener noreferrer" class="text-[11px] font-mono-spec underline underline-offset-4 text-[#1D3549] hover:text-[#B84B27]">LinkedInで話す →</a>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Right Editorial Article Column -->
+          <article class="lg:col-span-8 lg:pl-8 lg:border-l border-[#E6DFD3]">
+            <header class="pb-6 mb-8 border-b border-[#CFC7B8]">
+              <div class="flex flex-wrap items-center gap-3 mb-3 font-mono-spec text-[11px]">
+                <span id="story-badge" class="bg-[#181614] text-[#FAF8F3] px-2 py-0.5 font-semibold"></span>
+                <span id="story-tags" class="text-[#7C756B] tracking-wider"></span>
+              </div>
+              <h3 id="story-title" class="font-serif-jp text-2xl sm:text-3xl font-bold text-[#181614] leading-snug"></h3>
+            </header>
+
+            <!-- Photo Spread / Blueprint Slot -->
+            <div id="story-visual" class="mb-10"></div>
+
+            <!-- Story Body -->
+            <div id="story-body" class="story-prose font-serif-jp"></div>
+
+            <!-- Editorial Prev/Next Bar -->
+            <div class="mt-14 pt-6 border-t border-[#CFC7B8] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+              <button id="prev-story-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-3 border border-[#CFC7B8] bg-[#F4F0E8] text-xs font-mono-spec tracking-wider text-[#181614] hover:bg-[#EAE4D7] disabled:opacity-35 disabled:cursor-not-allowed transition-colors">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span id="prev-story-label">前の話へ</span>
+              </button>
+              <button id="next-story-btn" type="button" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#181614] text-[#FAF8F3] text-xs font-mono-spec tracking-wider hover:bg-[#B84B27] disabled:opacity-35 disabled:cursor-not-allowed transition-colors">
+                <span id="next-story-label">次の話へ</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: OTHER SIGNATURE STORIES -->
+    <section id="other-stories" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24">
+      <div class="flex items-baseline gap-3 border-b border-[#CFC7B8] pb-3 mb-10">
+        <span class="font-mono-spec text-xs font-bold bg-[#181614] text-[#FAF8F3] px-2 py-0.5">02</span>
+        <span class="font-mono-spec text-xs tracking-widest uppercase text-[#4F4A43]">SPECIAL ESSAYS / もう二つの柱</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Left Essay: ATM -->
+        <div class="p-7 sm:p-10 bg-[#FAF8F3] flex flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between font-mono-spec text-[11px] text-[#1D3549]">
+              <span class="font-semibold">CASE STUDY / 1995 — 2012</span>
+              <span>板金什器 × 3万件導入統括</span>
+            </div>
+            <h3 class="font-serif-jp text-2xl font-bold leading-snug text-[#181614]">
+              コンビニATMは、店に届くだけでは動かない。
+            </h3>
+            <p class="text-sm text-[#4F4A43] leading-loose">
+              町工場で「ATM＋運用周辺機器内蔵キャビネット」の店内設置モデルを開発し、大手IT企業と共同特許を取得。その数年後、今度は導入側として約3万件規模のATM導入スケジュール作成と工程調整に携わる。「つくる側」と「現場で動かす側」の両方を知る強みの原点です。
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <figure class="bg-[#F4F0E8]">
+                <img src="assets/img/career_machine.jpg" alt="板金製造現場の大型レーザー・パンチ複合機" class="w-full h-36 object-cover" />
+                <figcaption class="p-2 text-[11px] text-[#4F4A43]"><span class="font-mono-spec font-bold text-[#181614] mr-1">FIG.05-A</span>板金加工現場と大型複合機</figcaption>
+              </figure>
+              <figure class="bg-[#F4F0E8]">
+                <img src="assets/img/career_cad.jpg" alt="3D CADによる板金展開図面の画面" class="w-full h-36 object-cover" />
+                <figcaption class="p-2 text-[11px] text-[#4F4A43]"><span class="font-mono-spec font-bold text-[#181614] mr-1">FIG.05-B</span>3D CADでの板金展開設計</figcaption>
+              </figure>
+            </div>
+          </div>
+          <button id="open-atm-story-btn" type="button" class="self-start inline-flex items-center gap-2 font-mono-spec text-xs font-bold tracking-wider text-[#181614] border-b border-[#181614] pb-1 hover:text-[#B84B27] hover:border-[#B84B27] transition-colors">
+            <span>詳細エピソードを読む</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Right Essay: California Roll -->
+        <div class="p-7 sm:p-10 flex flex-col justify-between gap-6 bg-[#EAE4D7]/80">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between font-mono-spec text-[11px] text-[#B84B27]">
+              <span class="font-semibold">基本理念 / エッセイ</span>
+              <span>洋食調理 × 町工場</span>
+            </div>
+            <h3 class="font-serif-jp text-2xl font-bold leading-snug text-[#181614]">
+              洋食を作っていた私が、町工場の仕事を料理にたとえる理由。
+            </h3>
+            <p class="text-sm text-[#4F4A43] leading-loose">
+              「謙虚に真摯に」「常に新鮮であり続ける」「Like a California Roll」。世界的企業の営業責任者から厳しい言葉を浴びた原体験から生まれた、本流ではない「亜流のものづくり」の美学。
+            </p>
+            <blockquote class="border-l-2 border-[#B84B27] pl-4 py-1 font-serif-jp text-sm text-[#181614] leading-relaxed">
+              「仕事には『端っこ』も『片隅』もありません。私たちが立っている場所こそが、いつだって自分たちの世界の真ん中です」
+            </blockquote>
+          </div>
+          <button id="open-philosophy-btn" type="button" class="self-start inline-flex items-center gap-2 font-mono-spec text-xs font-bold tracking-wider text-[#B84B27] border-b border-[#B84B27] pb-1 hover:text-[#181614] hover:border-[#181614] transition-colors">
+            <span>『カリフォルニアロール』全文を読む</span>
+            <i data-lucide="book-open-text" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: INVERTED BLACK SPREAD — TE-NOJI SERVICES -->
+    <section id="services" class="bg-[#181614] text-[#FAF8F3] py-16 md:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#FAF8F3]/20 pb-3 mb-10">
+          <div class="flex items-baseline gap-3">
+            <span class="font-mono-spec text-xs font-bold bg-[#B84B27] text-[#FAF8F3] px-2 py-0.5">03</span>
+            <span class="font-mono-spec text-xs tracking-widest uppercase text-[#CFC7B8]">TE-NOJI / 屋号「てのじ」の仕事（2026.01 再始動）</span>
+          </div>
+          <span class="font-mono-spec text-[11px] text-[#E5984E]">AVAILABLE FOR PROJECTS</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12 items-end">
+          <div class="lg:col-span-7">
+            <h2 class="font-serif-jp text-3xl sm:text-4xl font-bold leading-snug">
+              組織の枠を離れ、<br />いま相談できること。
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="text-sm text-[#D8D1C5] leading-loose">
+              前職での店舗支援の新規事業立ち上げを経て、2026年1月より糸鋸加工時代に掲げた屋号「てのじ」を再始動しました。前職案件も引き続き業務委託として担いつつ、他社からのご相談やスポットでの協業にも柔軟に活動しています。
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="p-7 bg-[#22201D] flex flex-col justify-between gap-6">
+            <div>
+              <p class="font-mono-spec text-[11px] text-[#E5984E] mb-3">MENU 01</p>
+              <h3 class="font-serif-jp text-xl font-bold mb-3">店舗まるごと整える！</h3>
+              <p class="text-sm text-[#CFC7B8] leading-relaxed">
+                店舗什器・設備の制作や営繕・細かなカスタマイズから、POS・IT機器の導入・管理・保守・現場スケジュール調整まで。「ハードとITのすき間」をワンストップで整えます。
+              </p>
+            </div>
+            <p class="font-mono-spec text-[10px] tracking-widest text-[#9E9689] pt-4 border-t border-[#FAF8F3]/12">FIXTURES / IT / FIELD COORDINATION</p>
+          </div>
+
+          <div class="p-7 bg-[#22201D] flex flex-col justify-between gap-6">
+            <div>
+              <p class="font-mono-spec text-[11px] text-[#E5984E] mb-3">MENU 02</p>
+              <h3 class="font-serif-jp text-xl font-bold mb-3">ものづくり・試作の伴走</h3>
+              <p class="text-sm text-[#CFC7B8] leading-relaxed">
+                板金・木工・FRP・照明器具・PSE対応など、多業種の現場を渡り歩いた知見と人脈で、デザイナーや中小企業の「形にしたい」を現実の図面・試作・製造先・製品化へとつなぎます。
+              </p>
+            </div>
+            <p class="font-mono-spec text-[10px] tracking-widest text-[#9E9689] pt-4 border-t border-[#FAF8F3]/12">PROTOTYPING / SOURCING / ADVISORY</p>
+          </div>
+
+          <div class="p-7 bg-[#22201D] flex flex-col justify-between gap-6">
+            <div>
+              <p class="font-mono-spec text-[11px] text-[#E5984E] mb-3">MENU 03</p>
+              <h3 class="font-serif-jp text-xl font-bold mb-3">デコランタン＆地域企画</h3>
+              <p class="text-sm text-[#CFC7B8] leading-relaxed">
+                「かんたん！かわいい！きれい！」を合言葉に、身近な材料で灯りを作るワークショップ。商業施設や地域のものづくりイベントの企画・出張・オンライン開催も承ります。
+              </p>
+            </div>
+            <div class="pt-4 border-t border-[#FAF8F3]/12 flex flex-wrap gap-4 font-mono-spec text-[11px]">
+              <a href="https://decolantern.mystrikingly.com/" target="_blank" rel="noopener noreferrer" class="text-[#E5984E] hover:underline inline-flex items-center gap-1">
+                <span>DECOLANTERN</span><i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+              </a>
+              <a href="https://tshirtcontest840.mystrikingly.com/" target="_blank" rel="noopener noreferrer" class="text-[#E5984E] hover:underline inline-flex items-center gap-1">
+                <span>T-SHIRT CONTEST</span><i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: DATA & CHRONICLE (Full 10-Phase Archive) -->
+    <section id="archive" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24">
+      <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#CFC7B8] pb-3 mb-10">
+        <div class="flex items-baseline gap-3">
+          <span class="font-mono-spec text-xs font-bold bg-[#181614] text-[#FAF8F3] px-2 py-0.5">04</span>
+          <span class="font-mono-spec text-xs tracking-widest uppercase text-[#4F4A43]">DATA &amp; CHRONICLE / 図解・全成分アーカイブ</span>
+        </div>
+        <span class="font-mono-spec text-[11px] text-[#7C756B]">1984.04.01 — PRESENT</span>
+      </div>
+
+      <!-- Charts Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
+        <div class="lg:col-span-7 p-6 sm:p-8 bg-[#FAF8F3]">
+          <div class="flex items-baseline justify-between mb-4 border-b border-[#E6DFD3] pb-2">
+            <h3 class="font-serif-jp font-bold text-lg text-[#181614]">成分別 経験日数（就業順）</h3>
+            <span class="font-mono-spec text-[10px] tracking-widest text-[#7C756B]">UNIT: DAYS</span>
+          </div>
+          <div class="relative h-[420px] sm:h-80">
+            <canvas id="daysBarChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 p-6 sm:p-8 bg-[#FAF8F3]">
+          <div class="flex items-baseline justify-between mb-4 border-b border-[#E6DFD3] pb-2">
+            <h3 class="font-serif-jp font-bold text-lg text-[#181614]">成分別 構成比</h3>
+            <span class="font-mono-spec text-[10px] tracking-widest text-[#7C756B]">UNIT: %</span>
+          </div>
+          <div class="relative h-80">
+            <canvas id="ratioDoughnutChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Timeline -->
+      <div class="bg-[#FAF8F3] p-6 sm:p-8 mb-10">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 mb-6 border-b border-[#E6DFD3]">
+          <div>
+            <p class="font-mono-spec text-[10px] tracking-widest uppercase text-[#B84B27] font-semibold">CHRONICLE / 社会との接続年表</p>
+            <h3 class="font-serif-jp text-xl font-bold text-[#181614] mt-0.5">1984年 〜 現在をたどる</h3>
+          </div>
+          <div class="flex items-center gap-3">
+            <button id="timeline-play-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#181614] text-[#FAF8F3] font-mono-spec text-xs tracking-wider hover:bg-[#B84B27] transition-colors">
+              <i data-lucide="play" class="w-3.5 h-3.5"></i>
+              <span id="timeline-play-text">PLAY</span>
+            </button>
+            <span id="timeline-year-badge" class="font-mono-spec text-xl font-bold text-[#B84B27] min-w-[4.5rem] text-right">2026</span>
+          </div>
+        </div>
+
+        <div class="mb-6">
+          <input id="timeline-slider" type="range" min="1984" max="2026" value="2026" class="w-full accent-[#B84B27] cursor-pointer" aria-label="年表スライダー" />
+          <div class="flex justify-between font-mono-spec text-[10px] text-[#7C756B] mt-1">
+            <span>1984</span>
+            <span>1991</span>
+            <span>1995</span>
+            <span>2005</span>
+            <span>2013</span>
+            <span>2020</span>
+            <span>2026</span>
+          </div>
+        </div>
+
+        <div id="timeline-display" class="grid grid-cols-1 md:grid-cols-12 gap-6 p-5 bg-[#F4F0E8]"></div>
+      </div>
+
+      <!-- Full 10-Phase Spec Table -->
+      <div class="bg-[#FAF8F3]">
+        <div class="px-5 py-4 flex flex-wrap items-baseline justify-between gap-2 bg-[#EAE4D7]/70">
+          <h3 class="font-serif-jp text-lg font-bold text-[#181614]">全10フェーズ 成分詳細一覧</h3>
+          <span class="font-mono-spec text-[10px] tracking-widest text-[#4F4A43]">CLICK ANY ROW FOR FULL RECORD</span>
+        </div>
+        <div id="career-list" class="divide-y divide-[#E6DFD3]"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: APPENDIX — MATCH TEST, AUDIO & ACTIVITIES -->
+    <section id="match" class="bg-[#EAE4D7]/75 py-16 md:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex items-baseline gap-3 border-b border-[#CFC7B8] pb-3 mb-10">
+          <span class="font-mono-spec text-xs font-bold bg-[#B84B27] text-[#FAF8F3] px-2 py-0.5">05</span>
+          <span class="font-mono-spec text-xs tracking-widest uppercase text-[#4F4A43]">APPENDIX / 巻末付録・診断・ラジオ・暮らし</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-14">
+          <!-- Left: Match Test (Dashed Tear-out Card Feel) -->
+          <div class="lg:col-span-7 bg-[#FAF8F3] border border-dashed border-[#9E9587] p-6 sm:p-8">
+            <div class="border-b border-[#E6DFD3] pb-4 mb-6">
+              <p class="font-mono-spec text-[10px] tracking-widest uppercase text-[#B84B27] font-semibold">APPENDIX A / 巻末テスト</p>
+              <h2 class="font-serif-jp text-2xl font-bold text-[#181614] mt-1">あなたとの成分相性診断</h2>
+              <p class="text-xs text-[#4F4A43] mt-1.5 leading-relaxed">
+                4つの質問に答えると、重なる成分と「あなたにまず読んでほしい一話」が表示されます。結果はそのままLinkedInの最初の挨拶にコピーできます。
+              </p>
+            </div>
+            <div id="quiz-container"></div>
+          </div>
+
+          <!-- Right: Audio Appendix & Message -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-[#FAF8F3] p-6">
+              <p class="font-mono-spec text-[10px] tracking-widest uppercase text-[#1D3549] font-semibold">APPENDIX B / 付録ラジオ</p>
+              <h3 class="font-serif-jp text-xl font-bold text-[#181614] mt-1">聴くアーカイブ（AI音声2本）</h3>
+              <p class="text-xs text-[#4F4A43] mt-1.5 leading-relaxed">AI音声によるアーカイブ解説とディベート2本を収録しています。そのまま再生してお聴きいただけます。</p>
+
+              <div class="mt-5 divide-y divide-[#E6DFD3] border-t border-[#E6DFD3]">
+                <div class="py-4 space-y-2.5">
+                  <div class="flex items-center justify-between gap-3">
+                    <div>
+                      <span class="font-mono-spec text-[10px] text-[#B84B27] font-semibold">SIDE A / 約16分</span>
+                      <p class="font-serif-jp font-bold text-sm text-[#181614] mt-0.5">聴く概要 『つくる』アーカイブ</p>
+                    </div>
+                    <button type="button" data-audio-target="audio-track-1" class="audio-toggle-btn px-3 py-2 bg-[#181614] text-[#FAF8F3] font-mono-spec text-[10px] tracking-wider hover:bg-[#B84B27] transition-colors shrink-0">
+                      PLAY
+                    </button>
+                  </div>
+                  <audio id="audio-track-1" controls preload="metadata" class="w-full h-9">
+                    <source src="audio/TSUKURU.mp3" type="audio/mpeg" />
+                  </audio>
+                </div>
+                <div class="py-4 space-y-2.5">
+                  <div class="flex items-center justify-between gap-3">
+                    <div>
+                      <span class="font-mono-spec text-[10px] text-[#1D3549] font-semibold">SIDE B / 約14分</span>
+                      <p class="font-serif-jp font-bold text-sm text-[#181614] mt-0.5">AIディベート 「この 軌跡 は偶然か必然か？」</p>
+                    </div>
+                    <button type="button" data-audio-target="audio-track-2" class="audio-toggle-btn px-3 py-2 bg-[#181614] text-[#FAF8F3] font-mono-spec text-[10px] tracking-wider hover:bg-[#B84B27] transition-colors shrink-0">
+                      PLAY
+                    </button>
+                  </div>
+                  <audio id="audio-track-2" controls preload="metadata" class="w-full h-9">
+                    <source src="audio/debate.mp3" type="audio/mpeg" />
+                  </audio>
+                </div>
+              </div>
+            </div>
+
+            <!-- Message Box (Full Original Text) -->
+            <div class="bg-[#FAF8F3] p-6">
+              <p class="font-mono-spec text-[10px] tracking-widest uppercase text-[#B84B27] font-semibold">AFTERWORD / 編集後記（みなさんへ）</p>
+              <h3 class="font-serif-jp text-lg font-bold text-[#181614] mt-1">『つくる』で 暮らしを しなやかに</h3>
+              <p class="font-mono-spec text-xs text-[#7C756B] mt-0.5">Imagining and Creating Better Days</p>
+              <div class="text-sm text-[#4F4A43] leading-loose mt-4 font-serif-jp space-y-3">
+                <p>しなやかとは、柔らかくて芯があり、状況に応じてかたちを変えながら続いていくあり方のことです。しなやかさは、物や身体、心など私たちを形づくるあらゆるものに宿り、日々の小さな豊かさにつながっています。私にとっての『つくる』は、そのしなやかさを暮らしのそばで想像し創造へとつなげていく imagineering です。</p>
+                <p>長年積み重ねてきた知識や経験、人とのつながりを手がかりに、新しいプロジェクトやアイデアがほどよく形になるようお手伝いできればうれしく思います。</p>
+                <p>ここまで読んでみても、結局「何をやっている人」なのかは、つかめなかったかもしれません。それでも、どこかひとつでも気になる成分がありましたら、どうぞ気軽に声をかけてみてください。</p>
+                <p class="font-bold text-[#181614] pt-1">またお会いしましょう</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activities 7 Items (Magazine Column Grid) -->
+        <div>
+          <p class="font-mono-spec text-[10px] tracking-widest uppercase text-[#181614] font-semibold mb-4">DAILY NUTRITION / 暮らしと興味（全7項目）</p>
+          <div id="activities-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- COLOPHON (Magazine Footer) -->
+  <footer class="bg-[#FAF8F3] py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-[#E6DFD3]">
+        <div class="md:col-span-7 flex flex-col sm:flex-row items-start gap-4">
+          <img src="assets/img/profile_teduka.jpg" alt="手塚 悟のプロフィール写真" class="w-20 h-20 object-cover object-top shrink-0" />
+          <div class="space-y-2">
+            <p class="font-mono-spec text-[10px] tracking-widest uppercase text-[#B84B27] font-semibold">COLOPHON / 奥付・連絡窓口</p>
+            <h2 class="font-serif-jp text-2xl font-extrabold text-[#181614]">
+              手塚 悟 <span class="font-mono-spec text-xs font-normal text-[#4F4A43] ml-2">Satoru TEDUKA / 屋号：てのじ</span>
+            </h2>
+            <p class="text-sm text-[#4F4A43] leading-relaxed max-w-xl">
+              お仕事のご相談（店舗まるごと支援・試作・業務委託）も、「記事を読んだ」「デコランタンの話が聞きたい」といったゆるやかなご縁づくりも、まずはLinkedInからお気軽につながってください。
+            </p>
+            <div class="mt-3 p-4 bg-[#F4F0E8] text-xs text-[#4F4A43] leading-relaxed max-w-xl">
+              <p class="font-mono-spec text-[10px] tracking-widest uppercase text-[#B84B27] font-semibold mb-1">COLUMN / 屋号「てのじ」の由来</p>
+              <p>
+                糸鋸・木工の個人事業主時代につけた屋号。「て」は何事も手から始まるという手仕事の「て」であり、苗字「手塚」の頭文字。「のじ」は昔ながらの親しみを込めた呼びかけの語尾「〜のじ」から。ちなみに本人は手相にまったく興味がないが、両手ともますかけ線で右手のひらが「て」の字になっており、その話をすると手相好きの人は盛り上がってくれる。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-5 flex flex-col justify-end gap-2.5">
+          <a href="https://www.linkedin.com/in/satoru-teduka/" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-5 bg-[#181614] text-[#FAF8F3] font-mono-spec text-xs tracking-widest uppercase flex items-center justify-between hover:bg-[#B84B27] transition-colors">
+            <span>CONNECT ON LINKEDIN</span>
+            <i data-lucide="linkedin" class="w-4 h-4"></i>
+          </a>
+          <a href="#top" class="w-full py-2.5 px-5 border border-[#CFC7B8] text-center font-mono-spec text-[11px] tracking-widest text-[#181614] hover:bg-[#EAE4D7] transition-colors">
+            BACK TO COVER ↑
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono-spec text-[10px] tracking-wider text-[#7C756B]">
+        <p>© 2026 成分表示 - 『つくる』の軌跡 / 手塚 悟（てのじ）</p>
+        <p>INDEPENDENT WORK MAGAZINE / VOL.01</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Editorial Modal -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#181614]/70" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-[#FAF8F3] border border-[#CFC7B8] max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl">
+      <div class="px-6 py-4 border-b border-[#E6DFD3] flex items-center justify-between gap-4 bg-[#F4F0E8]">
+        <div>
+          <p id="modal-kicker" class="font-mono-spec text-[10px] uppercase tracking-widest text-[#B84B27] font-semibold"></p>
+          <h3 id="modal-title" class="font-serif-jp text-xl font-bold text-[#181614] mt-0.5"></h3>
+        </div>
+        <button id="modal-close-btn" type="button" aria-label="閉じる" class="px-2.5 py-1 border border-[#CFC7B8] font-mono-spec text-xs text-[#181614] hover:bg-[#181614] hover:text-[#FAF8F3] hover:border-[#181614] transition-colors">
+          CLOSE
+        </button>
+      </div>
+      <div id="modal-body" class="p-6 sm:p-8 overflow-y-auto text-sm leading-relaxed text-[#1F1D1A] space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 px-4 py-3 bg-[#181614] text-[#FAF8F3] border border-[#FAF8F3]/30 font-mono-spec text-xs shadow-lg transition-all duration-300 toast-exit flex items-center gap-2">
+    <i data-lucide="check" class="w-4 h-4 text-[#E5984E]"></i>
+    <span id="toast-message">コピーしました</span>
+  </div>
+
+  <script>
+    // ==============================
+    // 1. Grounded Data (With Latest Edits Applied)
+    // ==============================
+    const STORIES = [
+      {
+        id: 'story-1',
+        num: '第一話',
+        shortTitle: '糸鋸の練習をしていたら、灯りができた。',
+        title: '第一話　糸鋸の練習をしていたら、灯りができた。',
+        tags: '木工小物製造 / 入れ子切り / 原点',
+        visualHtml: `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <figure class="bg-[#F4F0E8]">
+              <img src="assets/img/story1_walnut_cut.jpg" alt="糸鋸盤の上で一枚の板から入れ子に切り出した木製シェードの部品" class="w-full h-52 object-cover" />
+              <figcaption class="p-3 text-xs text-[#4F4A43]"><span class="font-mono-spec font-bold text-[#181614] mr-1.5">FIG.01-A</span>糸鋸の細い刃で、一枚の板から入れ子に切り出す。</figcaption>
+            </figure>
+            <figure class="bg-[#F4F0E8]">
+              <img src="assets/img/story1_sugi.jpg" alt="入れ子に切り出した杉板を少しずつ角度を変えて積み上げた木製シェード" class="w-full h-52 object-cover" />
+              <figcaption class="p-3 text-xs text-[#4F4A43]"><span class="font-mono-spec font-bold text-[#181614] mr-1.5">FIG.01-B</span>角度をずらして積み上げた杉の木製シェード。</figcaption>
+            </figure>
+          </div>
+        `,
+        paragraphs: [
+          '親父は糸鋸の職人だった。家に仕事場があって、朝から晩まで、土日もなく、ずっとそこで仕事をしていた。',
+          '仏壇の部品や看板の切り文字など、頼まれたものを言われたとおりに糸鋸で切る。たまにはほかの加工もするが、仕事の大部分は糸鋸加工だ。もっとこうした方がいいと思っても、頼まれていない仕事はしない。そんな〝職人〟だ。',
+          '糸鋸は、文字どおり糸のように細い鋸刃が、モーターの力で上下に動く。そこに材料を手で押し当てて切っていく。仕組みも作業も単純だ。そういう仕事を何十年も続けてきた。',
+          '世の中が変わり、たいていの形は機械で加工できるようになった。糸鋸で一つずつ手で切っていては、効率でも精度でもかなわない。そんな糸鋸仕事は、絶滅と言ってもいいほど減っていた。それでも親父は仕事を続けていた。',
+          'せっかく何十年もやってきたんだから、最後にひとつくらい、自分の思いのあるものを作って終わってもいいんじゃないか。そんな話を親父にしてみた。本人はまるで興味がない。むしろ、余計なことはしたくない様子だった。',
+          'それなら、何を作るかはこっちで考えて、親父が加工すればいい。当時の私は糸鋸を使えなかったが、ちょっと見栄えのする何かぐらい作れるだろう。冥途の土産にはちょうどいい。まあ、そのくらいの考えだった。',
+          '何を作るにしても、まずは材料がいる。いつも使っている材料はどこで買えるのか、親父に聞いてみた。驚いたことに、知らないという。材料は支給されていて、自分で仕入れることなんて考えたこともなかったらしい。',
+          '何十年もそれを切ってきたのに、どこで買えるのかも分からないのか。もともと仲のいい親子でもない。腹も立つし、一緒にやる気はどんどん失せていった。',
+          'かといって、ここまで首を突っ込んで、何もせずに引き下がるのも癪だ。ひとつぐらい何か形にして、親父に見せつけようと思ったのかもしれない。自分で糸鋸を使ってみることにした。',
+          'そこからしばらくは糸鋸の練習。まずは親父に頭を下げて、基本を教わった。文字や動物の型紙を作って、木やMDFの板に貼って切る。切り終えたら、また次の型紙を貼って切る。そんなことをひたすら繰り返した。',
+          '糸鋸は、機械加工でいうところの直線が切れない。板を真っすぐ送っているつもりでも、細い鋸刃が材料に負けてたわむ。そもそも、板を押す手も曲がる。',
+          '親父も「糸鋸は真っすぐ切れないんだ。だからこんな仕事はなくなるしかない」と自嘲気味に言う。また腹が立つ。ちょっとは使えるようになったところを見せてやろうと思ったが、横にある親父が切ったものは、驚くほど真っすぐだった。キャリアが違う。',
+          'そのうち、切るたびに材料が減っていくのがもったいなくなってきた。練習でもコストはかかる。一枚の材料でもっと長く切れないか。効率よく練習できないか？　入れ子に切り始めたのは、たしかそんな理由だったと思う。',
+          'たとえば四角い板なら、縁から少し内側に、ひと回り小さな四角を切る。切り抜いた内側の板で同じことを繰り返すと、一枚の板から大きさの違う「口の字」がいくつも取れる。',
+          '切り出した部品を、何気なく手元で重ねてみた。積み方でいろいろな形になる。小さいものから順に重ねると、上に向かって口が広がり、ちょっとした鉢の形になった。',
+          '最初に思ったのは、中に何かを入れて使うこと。小物入れでもいいし、小さな植木鉢のカバーにもなる。これはこれで結構いい感じだった。調べてみると、同じように作った工芸品もあった。',
+          'あるとき、その鉢に小さなLEDキャンドルを入れて灯してみた。なんだか品があって、いい感じだ。',
+          'もうひとつ同じように作った鉢を、何気なく逆さにして上からかぶせてみた。重なった木の隙間から光が漏れて見えたとき、これかもしれない！　と閃いた。',
+          'それからしばらく、いろんな形を入れ子に切っては重ねた。四角の角を丸めたり、多角形にしたり、曲線で囲んだ形にしたり。同じ部品でも、少しずつ角度を変えて積むのと、横にずらして積むのとでは、まるで違う形になる。そこに灯りを入れると、隙間から漏れる光も、影の出方も変わる。',
+          '照明を作れるんじゃないか、という気持ちが芽生えた。光と影がこんなにきれいだとは思ってもみなかった。いつの間にか夢中になっていた。それまで、照明なんて興味もなかったのに。'
+        ]
+      },
+      {
+        id: 'story-2',
+        num: '第二話',
+        shortTitle: 'この灯りを、商品にできるか。',
+        title: '第二話　この灯りを、商品にできるか。',
+        tags: 'Pinterest / PSE / 照明工場との出会い',
+        visualHtml: `
+          <figure class="bg-[#181614]">
+            <img src="assets/img/story2_two_lamps.jpg" alt="点灯し壁面に温かな光と影を広げる木製ランプシェード" class="w-full h-64 sm:h-72 object-cover" />
+            <figcaption class="px-4 py-2.5 bg-[#F4F0E8] text-xs text-[#4F4A43]">
+              <span class="font-mono-spec font-bold text-[#B84B27] mr-1.5">FIG.02</span>初めてコンセントから給電して灯した2種類の木製シェード。試作品が「製品」の顔になった瞬間。
+            </figcaption>
+          </figure>
+        `,
+        paragraphs: [
+          '誰かが似たようなものを絶対作っている。確信に近い思いを持って、ネットでランプシェードを何度も検索した。すると当たり前のように似たものが出てきた。糸鋸で作った工芸品もある。けれど、一枚の板から入れ子に切り出して組み上げたシェードは、私が調べた限り見つからなかった。',
+          '親父が「なくなるしかない」と言っていた絶滅寸前の糸鋸加工が、逆に他にはない価値になるのではないか。そんな手応えと同時に、照明という世界の広さと深さを覗き込んで、少し怖くもなった。',
+          '当時、日本でも流行り始めていたPinterestに写真を載せてみた。すると誰かが英語で「これはレーザーカットじゃない」とコメントを付けた。そこから閲覧数が一気に跳ねた。うれしかったし、少し自信にもなった。',
+          'これを商品にしてみようと思った。だがすぐに、PSE（電気用品安全法）という壁にぶつかる。木製シェードは自分で作れる。けれど、照明器具として法令をクリアしなければ世に出せない。金も知識もない。思ってもいなかった高い壁を前に、すっかり絶望した。',
+          '困ったときはネット検索だ。調べてみると、わりと近くに大手電器メーカーの一次請けで特注照明を作っている会社があることが分かった。私は長く板金什器の業界にいたのに、照明器具をどんな会社が作っているのかなんて考えたこともなかった。他の製造業を知らなすぎた。浅はかだったと思う。',
+          '素人が持ち込む話なんて聞いてもらえるのだろうか。不安を抱えながら試作品を持って訪ねてみると、工場の構えが思いのほか立派でたじろいだ。大手メーカーの一次請けなのだから考えてみれば当たり前なのだが、ここでも自分の浅はかさを思い知る。',
+          'それでも、担当の方は持ち込んだシェードに興味を持ってくれた。PSEのことから照明の基本まで、分からないことを片っ端から質問した。ひとつひとつ、こちらにも分かるように丁寧に教えてくれる。当たり前だが、プロだった。試作も褒めてくれた。もちろんお世辞だろうと思ったが、本職の人に褒められるのは素直にうれしい。',
+          '工場には板金部門があった。助言を受けて、照明部分のベースを板金で作ることにした。後日、私が図面を描いて十数台分ほど作ってもらう。ところが、上がってきた部品の精度が悪かった。板金屋をやっていた身としては見過ごせず、修正を頼みに再度工場へ乗り込んだ。今思えばずいぶん図々しい客だったが、このやり取りが思わぬ縁につながっていく。',
+          'その際、社長とも話す機会があった。お互いにこれまでの経緯を話すうちに、私が製造も営業もやってきたことを知った社長から、「興味があれば、うちを手伝ってくれないか」と声を掛けられた。',
+          '大手メーカーの下請け一筋だったその会社には、そもそも営業がいなかった。ちょうど一社依存から脱却して外からの仕事を広げようとしていた時期で、営業部を立ち上げたいのだという。本来なら一次請けが他所の仕事を請けるのは難しい業界だが、個人で試作を持ち込んだ私の相談に乗ってもらえたのも、そういう機運があったからだ。ラッキーだった。',
+          '「営業しながら、自分の照明も作ればいいじゃん」',
+          '社長のそんな軽い一言に、正直、心が揺らいだ。',
+          'やがて修正が上がってきた板金部品を組み込み、初めてコンセントから電源を取って電球を灯した。それまであり合わせの電池ランタンにかぶせていた試作品が、一気に「製品」の顔になった瞬間だった。あのときの感動は、今でも覚えている。',
+          '照明を製品にする目処が立ったのと、入社の話が進んだのは、たしか同じ頃だったと思う。こうして私は、その会社で働くことになった。'
+        ]
+      },
+      {
+        id: 'story-3',
+        num: '第三話',
+        shortTitle: '外の世界では、存在していない会社だった。',
+        title: '第三話　外の世界では、存在していない会社だった。',
+        tags: '経営企画 / 八潮アイデアソン / 展示会・品質',
+        visualHtml: `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <figure class="bg-[#F4F0E8]">
+              <img src="assets/img/story3_exhibition.jpg" alt="展示会ブースに並んだ社員アイデアのオリジナル照明と木製ランプシェード" class="w-full h-56 object-cover" />
+              <figcaption class="p-3 text-xs text-[#4F4A43]"><span class="font-mono-spec font-bold text-[#181614] mr-1.5">FIG.03-A</span>展示会ブースに並んだ社員たちのオリジナル照明と木製シェード。</figcaption>
+            </figure>
+            <figure class="bg-[#F4F0E8]">
+              <img src="assets/img/story3_ideathon.jpg" alt="オリジナル照明を作ろうをテーマにしたアイデアソンの様子" class="w-full h-56 object-cover" />
+              <figcaption class="p-3 text-xs text-[#4F4A43]"><span class="font-mono-spec font-bold text-[#181614] mr-1.5">FIG.03-B</span>「オリジナル照明を作ろう！」——異業種や仲間を巻き込んだアイデアソン。</figcaption>
+            </figure>
+          </div>
+        `,
+        paragraphs: [
+          '入社が決まるまでには、ちょっとした一幕があった。',
+          '声を掛けてくれた社長は面接の場に不在で、並んでいたのは副社長や取締役、工場長たちだった。面談を終えて連絡を待ったが、いつまで経っても音沙汰がない。しばらく時間が空いて、こちらも次第に熱量がさがってくる。ただ、はっきりしないままなのは性に合わない。しびれを切らしてこちらから電話を掛けた。',
+          '「働いてくださる気があるなら、採用です」',
+          'たしかそんな返事だったと思う。要するに、私は歓迎されていなかったのだ。',
+          '入社してまず配属されたのは営業部だった。他のメンバーは生え抜きの超ベテランばかり。けれど、営業部がどうこう以前に、そもそも誰も新規営業をやる気がない。社長が外に打って出ようと営業部を立ち上げたのに、当のメンバーがやりたがらないのだ。',
+          '理由は簡単だった。大手電器メーカーの一次請けとして約五十年、「共存共栄、お前たちの面倒は一生みる」と言われながら会社も自分たちも大きく育ってきた。一度でも他社の仕事を請ければ絶縁だ。そんな事例を何度も見てきた。彼らにとって外からの仕事を取ることは、育ての親への裏切りでしかなかった。',
+          'だが、時代はとっくに変わっていた。大手メーカーとて下請けの面倒を見続ける余裕はない。時代の変化に気づいて焦る社長と、変わりたくない社員。入社してすぐに、私はその真っ只中に放り込まれた。',
+          '最初の役割は、社長が少し前に立ち上げていた自社サイトへの問い合わせ対応だった。私がネット検索でこの会社にたどり着けたのも、そのサイトのおかげだ。照明のことはど素人だが、製造の現場ならそれなりに経験がある。面白いもので、先輩たちは私を歓迎こそしていなかったが、いざ照明に関わる質問をすると、職人らしく実に真摯に答えてくれるのだ。そんな可笑しさに助けられながら、なんとかこなしていった。',
+          'そしてもう一つの仕事は、社長の脇に立ち、会社を前に進めることだった。',
+          '五十年分の実績はすべて大手一社に向いていた。裏を返せば、大手以外の世界では、この会社は存在していないのと同じだった。まずは知ってもらわなければ何も始まらない。入社してわりとすぐ、社長の命で経営企画室を立ち上げ、室長として外の世界へ飛び出すことになった。',
+          '最初は地元からだ。商工会や市、県の催しに顔を出し、当時盛んだったFacebookを通じて地域のコミュニティに入り込んだ。そんなころ、会社のある埼玉県八潮市が、県内で三番目に製造関連事業者が多い街だと知る。この「埼玉で三番目」という言葉は使い勝手がよく、あちこちで話しているうちに、いまでも八潮の製造業界隈で定番のフレーズとして使われている。',
+          '地域に何かくさびを打ちたい。そう考えて「あなたの考えた新しい照明を作ろう」と題したアイデアソンを企画した。Facebookで呼びかけ、社内のスタッフもいやいやながら巻き込み、近隣の皮革加工や金属加工、照明仲間にも手伝ってもらった。まったくの手探りだったが、近所の人や主婦、製造業者、市議会議員まで二十数名が集まり、大成功に終わった。このときの参加者とは、いまも付き合いが続いている人が多い。',
+          '照明業界の中にも踏み込んだ。かつて発足当時に所属していたものの、外向きの活動が不要になって辞めていた照明器具の組合に再参加すると、拍子抜けするほど大歓迎された。大手メーカーの一次請けを長年務める実力ある会社が戻ってきたのだから、業界としても歓迎しないはずがなかったのだ。',
+          '外へ出てみて初めて分かったこともある。じつは八潮市内にも照明器具の業者はいくつもあり、自社の下請け先も点在していたのだ。ところが、既存の下請けは社内の超ベテランたちが握っていて、私には教えたがらない。仕方なく自分で新規開拓したり、昔からの伝手をたどったりした。新しい協力会社と思い打ち合わせしていると、話の途中で「ああ、あの会社さんか。前に一緒にやってたんだよ。番頭さん元気？」と聞かれることも珍しくなかった。そのたびに、苦い思いがこみ上げた。',
+          '同じ八潮で若い世代が照明づくりに取り組む会社とも深く交流するようになり、一緒に仕事もした。あとから気づいたのだが、じつは糸鋸で手探りを繰り返していた頃に訪ねた展示会で、その会社とすでに名刺交換していたのだ。世間は狭いとみんなで驚いた。',
+          'さらに、大きくアピールするため展示会にも出展した。当然、社内からは恐ろしい勢いで反対された。「うちの発注元に知られたらどうする気だ」と。怖いのだろう。けれど、そこは押し切った。展示したのは自社の技術とオリジナル照明。役得で、あの自分の木製シェードも並べた。それとは別に、社員がオリジナル照明を考える社内コンペまで強制的に実施した。完全に力業だったが、外に向けて大きく発信した確かな実績になった。',
+          'やがて、八潮の若手照明会社の紹介で、著名な照明デザイナーたちの勉強会にも参加するようになった。老舗の下請け工場とはまるで住む世界が違う。建築家やデザイナー、中堅照明メーカーなども集まり、熱量がまるで違った。',
+          'ところが、そこでも私は大歓迎を受けた。社の名前を知っている人もいた。理由はただ一つ、「品質」だった。大手メーカーの厳しい品質管理のもとで何十年も一次請けを続けてきた技術は、外の世界から見れば「頼めば間違いない製品を作ってくれる」という圧倒的な信頼の証だったのだ。',
+          '自社サイトにも、デザイナーたちから頻繁に問い合わせが来るようになった。聞けばみんな、かつての私と同じようにPSEの壁にぶつかって困っていたのだ。気鋭の建築家などからも依頼が届き、ひとつずつ形にしていった。',
+          '外に出れば出るほど歓迎され、手応えは増していく。なのに、その凄さを社内に持ち帰っても誰にも響かない。大手メーカー以外で技術を発揮することは、やはり裏切りでしかなかった。',
+          'もったいないな、と歯がゆさを抱えながら、私はさらに外の世界へと足を伸ばしていく。ちょうどその頃、町工場を一般に開く「オープンファクトリー」の波が来ていた。その現場で、私のその後を大きく変える出会いがあった。'
+        ]
+      },
+      {
+        id: 'story-4',
+        num: '第四話',
+        shortTitle: 'デコランタンおぢさん、誕生。',
+        title: '第四話　デコランタンおぢさん、誕生。',
+        tags: 'えんにち！ / デコランタン / 八潮の熱狂',
+        visualHtml: `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <figure class="bg-[#F4F0E8]">
+              <img src="assets/img/deco_materials.jpg" alt="100円ショップで揃うデコランタンの材料と道具" class="w-full h-52 object-cover" />
+              <figcaption class="p-3 text-xs text-[#4F4A43]"><span class="font-mono-spec font-bold text-[#181614] mr-1.5">FIG.04-A</span>100円ショップで揃う身近な材料と道具たち。</figcaption>
+            </figure>
+            <figure class="bg-[#F4F0E8]">
+              <img src="assets/img/deco_lanterns.jpg" alt="完成したデコランタン" class="w-full h-52 object-cover" />
+              <figcaption class="p-3 text-xs text-[#4F4A43]"><span class="font-mono-spec font-bold text-[#181614] mr-1.5">FIG.04-B</span>「かんたん！かわいい！きれい！」なデコランタン。</figcaption>
+            </figure>
+            <figure class="bg-[#F4F0E8]">
+              <img src="assets/img/deco_ojisan_1.jpg" alt="町工場のえんにち！でのデコランタンおぢさん" class="w-full h-52 object-cover object-top" />
+              <figcaption class="p-3 text-xs text-[#4F4A43]"><span class="font-mono-spec font-bold text-[#181614] mr-1.5">FIG.04-C</span>手製の衣装で変身。町工場「えんにち！」の会場にて。</figcaption>
+            </figure>
+            <figure class="bg-[#F4F0E8]">
+              <img src="assets/img/deco_ojisan_2.jpg" alt="進化版衣装のデコランタンおぢさん" class="w-full h-52 object-cover object-top" />
+              <figcaption class="p-3 text-xs text-[#4F4A43]"><span class="font-mono-spec font-bold text-[#181614] mr-1.5">FIG.04-D</span>代替わりしながら増えた衣装と、ものづくり仲間たち。</figcaption>
+            </figure>
+            <figure class="bg-[#F4F0E8]">
+              <img src="assets/img/deco_washitsu.jpg" alt="暗い和室で優しく灯る5つのデコランタン" class="w-full h-52 object-cover" />
+              <figcaption class="p-3 text-xs text-[#4F4A43]"><span class="font-mono-spec font-bold text-[#181614] mr-1.5">FIG.04-E</span>柔らかな光を放つ、色とりどりのデコランタン。</figcaption>
+            </figure>
+            <figure class="bg-[#F4F0E8]">
+              <img src="assets/img/deco_workshop.jpg" alt="テーブルを囲んでデコランタン作りに熱中するワークショップの様子" class="w-full h-52 object-cover" />
+              <figcaption class="p-3 text-xs text-[#4F4A43]"><span class="font-mono-spec font-bold text-[#181614] mr-1.5">FIG.04-F</span>テーブルを囲んで熱中する子どもたちと保護者。地域に広がったワークショップの様子。</figcaption>
+            </figure>
+          </div>
+        `,
+        paragraphs: [
+          '東日本大震災のあと、大手製造業が落ち込んだのをきっかけに、中小零細の町工場が下請けからの脱却を図って自ら発信を始める波が来ていた。工場を一般に開く「オープンファクトリー」である。',
+          '私も各地のイベントに積極的に顔を出し、全国規模の仕掛け人や経営者たちと次々に知り合った。そこで痛感したのは、町工場レベルで新しい仕掛けをやり切るには、経営者が直に動かないと前に進むのが難しいということだ。各地へ飛び回っているのが社長ではなく私であることに疑問を感じる場面もあったが、私自身は楽しかった。ダイナミックな出会いが次々と続いていた。',
+          'そんななか、墨田区のオープンファクトリー「スミファ」の工場見学で、ある女性と偶然知り合う。「ものづくり女子」「町工場親善大使」を名乗って活動していた声優の女性で、全日本製造業コマ大戦の司会も務める、町工場のアイドル的な存在だった。',
+          'それからというもの、あちこちのイベントや出先で、まるで示し合わせたかのように何度も顔を合わせるようになる。やがて彼女は、町工場を会場にして各社がワークショップを開く「えんにち！」というイベントを立ち上げた。',
+          'ある日、「製造」をコンセプトにしたカフェで、またばったり彼女に会った。雑談をしているうちに、「えんにち！で照明に関わるワークショップをやってほしい」と頼まれる。',
+          '「照明に関わるって簡単に言うけど、ちょっと無理でしょ」と一度は断ったが、熱意に押されて検討することになった。逃げ切り失敗である。',
+          'そこからの試行錯誤は大変だった。どう考えてもアイデアが浮かばない。製造スタッフだけでなく、事務の方まで社内全体に相談した。最初は板金を使って何か作れないかと考えたが、子どもたちが楽しむにはハードルが高すぎる。行き着いたのは、すべて百円ショップで揃う身近な材料だった。折り紙、マスキングテープ、クリアファイル、リボン、プラカップ、LEDランプ。道具もはさみと両面テープ、ホチキスだけ。デコレーションとランタンを掛け合わせて、「デコランタン」と名付けた。',
+          '何度か「えんにち！」に出展するうちに、ワークショップの完成度も上がっていった。社内では「またあいつが外で何かやっている」という空気で評価は芳しくなかったが、外からの反応は違った。つながりのある経営者だけでなく、面識のない人から「あのイベントの！」と声を掛けられ、照明デザイナーからも「いいイベントをやっていますね、一緒にやりたい」と言われた。ショッピングモールなどから声がかかることもあったり、社外から手伝ってくれる仲間も集まるようになった。',
+          'そのなかの一人に、手先の器用なクラフト作家さんがいた。ある日のイベントで、何の前触れもなくデコランタンを模した手製の衣装を差し出され、「今日はこれで」と言われた。逆らう理由もなく着て変身した。これが「デコランタンおぢさん」の誕生である（衣装はその後、代替わりしながら三、四着まで増えた）。',
+          'さらに追い風が吹く。イベントに出入りしていた顔ぶれのなかに、誰もが知る国民的人形の製造関係者がいた。その方がなぜかデコランタンおぢさんをひどく面白がり、イベントの告知を出すとどこへでも現れては、会場の様子と私の写真を撮ってFacebookで発信しまくってくれたのだ。その拡散力はすさまじく、製造業界隈の私がまったく知らないところにまで「デコランタンおぢさん」の名が知れ渡った。',
+          'やがて、別々の現場でつながっていた仲間同士が交流するようになり、「えんにち！を八潮でもやろう」という機運が高まった。彼女の応援ももらい、八潮の製造業が主役となる「えんにち！」を開催することになった。',
+          '会場は駅前の事業者から無償で借り、出展は八潮の製造業を中心に、業種を問わず広く協賛や応援を募った。教育委員会にも協力してもらい、市内の全小中学校の生徒にイベントのチラシを配らせてもらった。',
+          '当日は大成功だった。各社のワークショップは用意した材料があっという間に尽き、工場へ慌てて取りに戻るほどだった。私も含め、誰もが興奮の冷めない一日になった。',
+          'じつは八潮での開催にあたり、もうひとつ仕掛けをしていた。お世話になっている各地の製造業者にも発信に協力してもらおうと、「製造業Tシャツコンテスト」を同時開催したのだ。町工場には自社Tシャツを着て仕事をしているところが多い。そのTシャツと仕事内容、製品を並べて人気投票をする企画だ。全国の製造関係者が協力してくださり、予想を超える大きくて充実した展示ができた。呼びかけは数珠つなぎで広がり、またネットワークが大きく育った。',
+          'こうした活動を通じて地元の高校ともボランティアなどの交流が生まれ、ついにはイベントに参加した企業へ高校生が就職するという実績までできた。町工場の発信として、ある意味で驚くような出来事だったと思う。',
+          '外の世界では、街が動き、人がつながり、確かな熱狂が生まれていた。',
+          'けれど、社内のスタッフにはやはり響かない。たまに会場を覗きに来る人はいたが、手伝ってくれる人はいなかった。本当に、難しいものだと思った。'
+        ]
+      },
+      {
+        id: 'story-5',
+        num: '第五話',
+        shortTitle: '自分の灯りは作れなかった。でも。',
+        title: '第五話　自分の灯りは作れなかった。でも。',
+        tags: '555計画 / 退職 / そして今へ',
+        visualHtml: `
+          <figure class="bg-[#F4F0E8]">
+            <img src="assets/img/story5_ring.jpg" alt="特注照明の大型金属リングと、工場内で打ち合わせる職人たち" class="w-full h-64 sm:h-72 object-cover" />
+            <figcaption class="px-4 py-2.5 text-xs text-[#4F4A43]">
+              <span class="font-mono-spec font-bold text-[#B84B27] mr-1.5">FIG.05</span>特注照明の現場。同心円状の大型金属リングを前に、職人たちが知恵を出し合う。
+            </figcaption>
+          </figure>
+        `,
+        paragraphs: [
+          '外での活動が盛り上がる一方、会社のなかでは目に見えない力学がうごめき続けていた。',
+          '営業部から経営企画室長、やがては工場長と、私自身の立場や肩書きは着実に上がっていった。経営企画としては、五年後に大手メーカー以外の売上を年間五億円まで伸ばし、既存と新規を五割ずつにする「555計画」を立てた。',
+          '外向きの発信が効き、新規の引き合いや案件は確実に増えていった。けれど、いざ大きな契約や会社を動かす局面になると、五十年続いた一次請けの成功体験と古参の壁に阻まれ、肝心のところで首を縦に振ってもらえない。売上は伸びきらず、なかなか安定しなかった。',
+          'そのあいだにも、肝心の大手電器メーカー側では特注照明の比重が下がり、定番品やカタログ品へと軸足が移っていた。時代はやはり、待ってはくれなかったのだ。',
+          'それでも、照明の仕事そのものは本当に面白かった。誰もが知るテーマパークの世界観に合わせた特注照明や、街のランドマークとなる建物や施設の照明など、表には出せないが途方もなく大変でやりがいのある案件をいくつも手掛けた。かつては照明のど素人だった私が、いつの間にか「照明とは」といっちょ前に語れるようになっていたのだから、たいしたものだと思う。',
+          '反面、外で社の名前やデコランタンおぢさんがどれだけ知られても、それはすぐには本業の売上に直結せず、社内の人間もほとんど知らないままだった。',
+          'そんななか、忘れられないことがある。社内のあるスタッフが、入社前に私が持ち込んだあの木製シェードをずっと覚えていてくれて、「早く商品化しましょうよ」と何度も声を掛けてくれたのだ。うれしかった。けれど、結局それも形にできないまま時間だけが過ぎていった。',
+          '皮肉なもので、「555計画」が実を結ぶはずだった入社から約五年。私は諸々の役目を終えたと判断し、退職を決めた。',
+          '会社を離れる際、社長に話をしてデコランタンのワークショップは私が引き取った。もっとも、社内の誰かに引き継げるようなものでもなかったのだが。そしてそれから数年後、その会社はすべての事業を終えた。関わってくださった大勢の方々には、いまでも感謝しかない。',
+          '会社を離れてからも、デコランタンは個人の活動として私の手元に残った。コロナ禍を挟んで開催の回数はぐっと減ったけれど、引き合いがあったときや、自分が出たいイベントがあるときは、いまもデコランタンおぢさんになって会場に立つ。いまだに「SNSで知って、一度本物に会ってみたかったんです」と言われることがあるのだから、人生は分からない。',
+          'そもそも、自分で作った照明を商品にしたくて訪ねた会社だった。',
+          '結局、あの木製シェードが商品になることはなかった。会社に入って始めた挑戦も、随分と中途半端なまま終わってしまった。',
+          'ところが、そこで生まれたデコランタンと、街や全国で出会った仲間たちは、いまもこうして残っている。自分の作った灯りを誰かに買ってもらおうと思っていたのに、いつの間にか、誰かが自分の灯りを作る手伝いをしている。',
+          'まったく、何がどうなるか分からないものだ。'
+        ]
+      }
+    ];
+
+    const CAREERS = [
+      { id: 'c1', name: '洋食調理スタッフ', period: '1984/4/1 〜 1991/1/31', startYear: 1984, endYear: 1991, days: 2496, duration: '6年11ヶ月', place: '6店舗（芝生、Vert Point、CASA、銀座ライオン、BEI RUDI、LA JOLLA）', headline: 'バブル期飲食業界変革を経験', color: '#476A7C', social: 'バブル景気の幕開け。カフェバーや新しい外食文化が花開いた時代。', detail: 'デザイン専門学校を1日で退学後、未経験調理求人からスタート。芝生（中曽根商事）で洋食の基礎を習得、Vert Pointではカフェバー業態立上げをコンサルと協働。BEI RUDI勤務時には副業で清掃サービス事業を展開。「調理とはものづくり」という思考方法がその後のキャリアすべてに影響。中曽根商事には後にシグマ会長／社長がコマツソフト時代に開発した店舗SOLが導入されるという意外な接点もあった。' },
+      { id: 'c2', name: '流通店舗向けシステム開発', period: '1991/2/1 〜 1995/9/30', startYear: 1991, endYear: 1995, days: 1702, duration: '4年9ヶ月', place: 'アドバンストシステムエンジニアリング（東京都千代田区）', headline: 'IT黎明期のベンチャー挑戦', color: '#1D3549', social: 'バブル崩壊とWindows 95前夜。PCとネットワークが店舗へ広がり始めた時代。', detail: '10名規模のベンチャーで未経験プログラマーからCOBOL・BASICを習得。小規模チェーン向け店舗本部間システム「ネットウェーブ」（PCでP2Pネットワーク構築）や、靴販売店での顧客画像と商品画像のバーチャル合成を行う「画像合成システム」（レーザーディスク保存、AR技術の先駆け）を手がける。営業責任者の脳梗塞による販売体制崩壊・給与未払いから、ネットウェーブをカテナに売却。' },
+      { id: 'c3', name: '店舗什器板金製造', period: '1995/10/1 〜 2005/8/31', startYear: 1995, endYear: 2005, days: 3530, duration: '9年9ヶ月', place: 'ナビ工業（埼玉県川口市）', headline: 'コンビニATM革命のパイオニア', color: '#9E3D28', social: 'コンビニが社会インフラへ進化。店内ATM設置が全国へ急速拡大。', detail: '社員40名前後の町工場で経営・経理以外のすべて（営業・提案・設計・製造・組立・納品・アフターフォロー）を担当。POS関連特注什器を全国の百貨店・スーパーへ展開後、コンビニATM事業で「ATM＋キャビネット（運用周辺機器内蔵）」の店内設置モデルを開発し、IBMと共同特許を取得して独占的シェアを獲得。当時のお客様であったSIerの営業部長・課長（現シグマ会長・社長）と関係を構築。残業200時間超が続く環境だったが「仕事をする自分」が形成された。のちに現シグマ会長が入社し上場を目指すも黒字清算となる。' },
+      { id: 'c4', name: 'リテールソリューション営業', period: '2005/9/1 〜 2008/12/31', startYear: 2005, endYear: 2008, days: 1156, duration: '3年3ヶ月', place: 'カテナ（東京都江東区：現システナ）', headline: 'IBM販売代理店として全国にITソリューションを展開', color: '#C67B37', social: 'POS機器の低価格化と多様な業種へのIT浸透。リーマンショック前後の転換期。', detail: 'IBMビジネスパートナーとしてPOS/IT機器を販売し、ソフトウェア提案開発・ソリューション納品を担当。IBM廉価版POS機器（100万円→40万円）のディストリビューター責任者として全国各地のISVと協業し、精神科売店専門POS・クリーニング・美容室・中古品販売など多業界で立ち上げ。IBMのPOS事業東芝テック売却を機に転職を決意し、シグマ社長（現会長）から声掛けを受ける。' },
+      { id: 'c5', name: '金融機器導入スケジュール管理', period: '2009/1/1 〜 2012/12/31', startYear: 2009, endYear: 2012, days: 1278, duration: '3年7ヶ月', place: '個人事業主（東京都江東区：IBM豊洲事業所他）', headline: '3万件規模ATMプロジェクト統括', color: '#335B73', social: '全国コンビニATM網の大規模刷新・拡張期。東日本大震災によるサプライチェーン変化も経験。', detail: 'IBM豊洲事業所内のプロジェクトルームで、E-net、LANs（ローソン）関連など約3万件の導入店舗スケジュール作成を統括。電気工事・ATM輸送経路・警備・店舗搬入・現地キッティング・現金装填まで多くの工程と業者間調整を担当し、バランスを取りながらプロジェクトを進めるマネジメントスキルを習得。' },
+      { id: 'c6', name: '木工小物製造', period: '2013/1/1 〜 2014/12/31', startYear: 2013, endYear: 2014, days: 730, duration: '2年', place: '屋号：てのじ ／ 木工ミシンてづか（東京都足立区）', headline: '家庭内手工業とイノベーション', color: '#687F4F', social: 'PinterestやSNSの普及、メイカーズムーブメントと個人のものづくり発信の始まり。', detail: '父が営む糸鋸加工業（木工ミシンてづか）の緩やかな廃業に向けた協業として手伝い、個人事業主として屋号「てのじ」を掲げて下請け脱却を目指し「木工小物」を製作。1枚の板から相似形の複数部品を切り出し立体的に組み上げる独自技法を開発し、照明器具（ランプシェード）製作に到達。近所の照明器具メーカーと協業して電気用品安全法をクリアしオリジナル照明を完成させたことから、同社社長より営業部立ち上げの入社要請を受ける。' },
+      { id: 'c7', name: '照明器具製造', period: '2015/1/1 〜 2019/12/31', startYear: 2015, endYear: 2019, days: 1884, duration: '5年2ヶ月', place: '昭興電器製作所（埼玉県八潮市）', headline: '企業改革とデコランタンおぢさん誕生', color: '#B84B27', social: '全国各地でオープンファクトリーが活発化。町工場が自ら外へ発信し始めた時代。', detail: '営業部立ち上げ→経営企画室長→板金製造部長（工場長）兼任。大手下請脱却の5年計画（売上倍増・既存50%：新規50%）を立案し、著名デザイナー案件や電気用品安全法のハードル解決支援を実現。また、ものづくりワークショップ「デコランタンワークショップ」を開発し、八潮地区での大規模イベント開催や全国的な協力関係を構築、「デコランタンおぢさん」としてSNSで拡散される。退職後もワークショップは個人コンテンツとして継続。' },
+      { id: 'c8', name: '自動車カスタムパーツデザイン製造', period: '2020/1/1 〜 2021/9/10', startYear: 2020, endYear: 2021, days: 618, duration: '1年8ヶ月', place: 'フォリオデザイン（千葉県野田市）', headline: 'デザインと製造の統合体験', color: '#5E6063', social: 'コロナ禍による物流・製造・働き方の激変期。倉庫DXやデジタルアソート需要が増加。', detail: '社長がデザイン、本人が製造を担当し、スポーツタイプから高級車までのFRP・カーボン外装部品を手がける。デジタルアソートシステム（DAS）関連や倉庫内専用カート、IT機器取付パーツも開発。コロナ禍の影響を受け、シグマからの声掛けもあり転職を決断。' },
+      { id: 'c9', name: 'A-Zen（店舗まるごと支援）', period: '2021/9/11 〜 2025/12/31', startYear: 2021, endYear: 2025, days: 1573, duration: '4年4ヶ月', place: 'シグマソフトサービス（東京都中央区）', headline: 'キャリア集大成：全経験統合の部署立ち上げ', color: '#263849', social: '店舗DX・省人化・ハードとITの統合サポートが求められる時代。生成AIの急速な進化。', detail: '新規事業として「店舗まるごと整える！」をスローガンにA-Zen部署を立ち上げ。ITサポート＋店舗什器のお困りごと解決（提案・製造を含む営繕や細かなカスタマイズ）を提供。外食・システム・製造など40数年間の知識・経験・人脈すべてが統合されている。ナビ工業時代に面接採用した製造責任者をA-Zenスタッフとして迎え入れた。' },
+      { id: 'c10', name: 'てのじ（独立・再始動）', period: '2026/1/1 〜 現在', startYear: 2026, endYear: 2026, days: 347, duration: '進行中', place: '屋号：てのじ（業務委託・個人活動）', headline: '組織の枠を超え、幅広く「つくる」と縁をつなぐ', color: '#D28B3E', social: 'AIとの協働が当たり前になり、個人の経験とネットワークが直接価値になる時代。', detail: '2026年1月よりシグマソフトサービスを離れ、糸鋸・木工時代につけた屋号「てのじ」を再始動して業務委託・個人フェーズへ移行。シグマ社の案件も引き続き受託しつつ、他社の店舗まるごと支援（什器・設備×IT導入・保守）、ものづくり・試作の伴走、デコランタンワークショップなど、組織に縛られないフットワークで幅広く活動中。' }
+    ];
+
+    const ACTIVITIES = [
+      { no: '01', title: '店舗まるごと整える！', desc: '什器・設備の制作から、システム関連の導入・管理・保守まで対応。状況に合わせたベストな提案を実施。' },
+      { no: '02', title: 'デコランタン開催', desc: '「あかり ＋ ものづくり ＝ デコランタン」。"かんたん！かわいい！きれい！"を合言葉に、出張・オンライン開催も可能。' },
+      { no: '03', title: '展示や現場に行く', desc: '工場も美術館も博物館も、百聞は一見に如かず、現場からしか摂取できない栄養がある。' },
+      { no: '04', title: '気になるイベントへ', desc: '分野を限らず、思い立ったが吉日、予定を立てると忘れがち。' },
+      { no: '05', title: '楽しく美味しく飲み食べる', desc: 'おいしいものが好き、楽しい時間が好き、最近は日本酒多め。' },
+      { no: '06', title: '銭湯に浸かる', desc: '銭湯も温泉も、熱めより温め、出先でも時間を作って湯ったり！' },
+      { no: '07', title: 'ランニング（という名の徘徊）', desc: '練習は短くイメトレ多用、距離：トレーニング ＜ レース（ハーフ限界）、齢には抗えず…' }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: 'Q1 / 4　メインの仕事領域や関心に近いものは？',
+        options: [
+          { label: 'ものづくり・製造・設計', tag: 'craft', storyIdx: 0 },
+          { label: 'IT・システム・DX・店舗運営', tag: 'system', storyIdx: 2 },
+          { label: 'デザイン・クリエイティブ・企画', tag: 'design', storyIdx: 1 },
+          { label: '経営・営業・新規事業・地域活動', tag: 'biz', storyIdx: 3 }
+        ]
+      },
+      {
+        q: 'Q2 / 4　仕事で一番ワクワクする瞬間は？',
+        options: [
+          { label: '制約のなかで「これだ！」と工夫が閃いたとき', tag: 'craft', storyIdx: 0 },
+          { label: 'バラバラの現場や業者がピタッと噛み合ったとき', tag: 'system', storyIdx: 2 },
+          { label: '社外の面白い人や異分野の仲間とつながったとき', tag: 'biz', storyIdx: 3 },
+          { label: '自分のつくったもので誰かが笑顔になったとき', tag: 'design', storyIdx: 4 }
+        ]
+      },
+      {
+        q: 'Q3 / 4　壁にぶつかったとき、まずどう動きますか？',
+        options: [
+          { label: 'まず手を動かして試作してみる', tag: 'craft', storyIdx: 0 },
+          { label: '調べ尽くして、プロの現場に飛び込んで聞く', tag: 'design', storyIdx: 1 },
+          { label: '前例がなくても、外の世界へ出て仲間を探す', tag: 'biz', storyIdx: 2 },
+          { label: '正攻法にこだわらず、別ルート（亜流）を考える', tag: 'system', storyIdx: 4 }
+        ]
+      },
+      {
+        q: 'Q4 / 4　休日の過ごし方に近いのは？',
+        options: [
+          { label: '展示会・美術館・工場など現場の空気を吸いに行く', tag: 'design', storyIdx: 2 },
+          { label: 'おいしいものとお酒（日本酒など）で語らう', tag: 'biz', storyIdx: 3 },
+          { label: '銭湯や温泉でぬるめのお湯にゆっくり浸かる', tag: 'craft', storyIdx: 4 },
+          { label: '気ままに街を歩いたり走ったり（徘徊する）', tag: 'system', storyIdx: 0 }
+        ]
+      }
+    ];
+
+    let currentStoryIdx = 0;
+    let timelineTimer = null;
+    let quizStep = 0;
+    let quizAnswers = [];
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('toast-exit');
+      toast.classList.add('toast-enter');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('toast-enter');
+        toast.classList.add('toast-exit');
+      }, 2800);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('コピーに失敗しました');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function openModal(kicker, title, htmlContent) {
+      document.getElementById('modal-kicker').textContent = kicker;
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = htmlContent;
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function initHero() {
+      const start = new Date(1984, 3, 1);
+      const now = new Date();
+      const totalDays = Math.max(15596, Math.floor((now - start) / (1000 * 60 * 60 * 24)));
+      const years = Math.floor(totalDays / 365.25);
+      const months = Math.floor((totalDays % 365.25) / 30.44);
+
+      document.getElementById('hero-duration-sub').textContent = `1984.04.01 〜 現在（${years}年${months}ヶ月）`;
+      const counterEl = document.getElementById('hero-days-counter');
+      const startVal = totalDays - 300;
+      const t0 = performance.now();
+      function tick(t) {
+        const p = Math.min(1, (t - t0) / 800);
+        counterEl.textContent = Math.floor(startVal + (totalDays - startVal) * (1 - Math.pow(1 - p, 3))).toLocaleString();
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+
+      const tenojiStart = new Date(2026, 0, 1);
+      CAREERS[CAREERS.length - 1].days = Math.max(347, Math.floor((now - tenojiStart) / (1000 * 60 * 60 * 24)));
+
+      const bar = document.getElementById('hero-color-bar');
+      const sumDays = CAREERS.reduce((acc, c) => acc + c.days, 0);
+      bar.innerHTML = CAREERS.map(c => `<div style="width:${((c.days / sumDays) * 100).toFixed(2)}%;background:${c.color};" title="${c.name}"></div>`).join('');
+    }
+
+    function renderStoryTabs() {
+      const container = document.getElementById('story-tabs');
+      container.innerHTML = STORIES.map((s, idx) => `
+        <button type="button" data-story-idx="${idx}" role="tab" aria-selected="${idx === currentStoryIdx}" class="story-tab-btn w-full px-3.5 py-3 text-left flex items-baseline justify-between gap-3 transition-colors ${idx === currentStoryIdx ? 'chapter-btn-active' : 'chapter-btn-inactive'}">
+          <div class="min-w-0">
+            <span class="font-mono-spec text-[10px] tracking-widest opacity-75 block">${s.num}</span>
+            <span class="font-serif-jp text-sm font-bold block truncate mt-0.5">${s.shortTitle}</span>
+          </div>
+          <span class="font-mono-spec text-[10px] opacity-70 shrink-0">0${idx + 1}</span>
+        </button>
+      `).join('');
+
+      container.querySelectorAll('.story-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => selectStory(Number(btn.dataset.storyIdx), false));
+      });
+    }
+
+    function selectStory(idx, shouldScroll) {
+      currentStoryIdx = Math.max(0, Math.min(STORIES.length - 1, idx));
+      const s = STORIES[currentStoryIdx];
+
+      document.getElementById('story-badge').textContent = `${s.num} / 全5話`;
+      document.getElementById('story-tags').textContent = s.tags;
+      document.getElementById('story-title').textContent = s.title;
+      document.getElementById('story-visual').innerHTML = s.visualHtml;
+      document.getElementById('story-body').innerHTML = s.paragraphs.map(p => `<p>${p}</p>`).join('');
+
+      document.getElementById('prev-story-btn').disabled = currentStoryIdx === 0;
+      document.getElementById('next-story-btn').disabled = currentStoryIdx === STORIES.length - 1;
+      document.getElementById('prev-story-label').textContent = currentStoryIdx > 0 ? `${STORIES[currentStoryIdx - 1].num}へ` : '最初の話です';
+      document.getElementById('next-story-label').textContent = currentStoryIdx < STORIES.length - 1 ? `${STORIES[currentStoryIdx + 1].num}へ進む` : '完結（全5話）';
+
+      renderStoryTabs();
+      if (window.lucide) lucide.createIcons();
+      if (shouldScroll) {
+        document.getElementById('feature-story').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function initCharts() {
+      const labels = CAREERS.map(c => c.name);
+      const mobileWrappedLabels = {
+        '流通店舗向けシステム開発': ['流通店舗向け', 'システム開発'],
+        'リテールソリューション営業': ['リテール', 'ソリューション営業'],
+        '金融機器導入スケジュール管理': ['金融機器導入', 'スケジュール管理'],
+        '自動車カスタムパーツデザイン製造': ['自動車カスタムパーツ', 'デザイン製造'],
+        'A-Zen（店舗まるごと支援）': ['A-Zen', '（店舗まるごと支援）'],
+        'てのじ（独立・再始動）': ['てのじ', '（独立・再始動）']
+      };
+      const dataDays = CAREERS.map(c => c.days);
+      const colors = CAREERS.map(c => c.color);
+      const sumDays = dataDays.reduce((a, b) => a + b, 0);
+
+      new Chart(document.getElementById('daysBarChart'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: '経験日数',
+            data: dataDays,
+            backgroundColor: colors,
+            borderRadius: 0,
+            barThickness: 15
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: items => items.length ? labels[items[0].dataIndex] : '',
+                label: ctx => ` ${ctx.raw.toLocaleString()} 日（${((ctx.raw / sumDays) * 100).toFixed(1)}%）`
+              }
+            }
+          },
+          scales: {
+            x: { grid: { color: '#CFC7B8' }, ticks: { color: '#4F4A43', font: { family: 'JetBrains Mono', size: 10 } } },
+            y: {
+              grid: { display: false },
+              ticks: {
+                color: '#181614',
+                autoSkip: false,
+                font: () => ({ size: window.innerWidth < 640 ? 9.5 : 11 }),
+                callback: function(value) {
+                  const fullLabel = this.getLabelForValue(value);
+                  if (window.innerWidth < 640 && mobileWrappedLabels[fullLabel]) {
+                    return mobileWrappedLabels[fullLabel];
+                  }
+                  return fullLabel;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      new Chart(document.getElementById('ratioDoughnutChart'), {
+        type: 'doughnut',
+        data: {
+          labels,
+          datasets: [{ data: dataDays, backgroundColor: colors, borderColor: '#FAF8F3', borderWidth: 2 }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '52%',
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 10, padding: 10, color: '#4F4A43', font: { size: 10 } } },
+            tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${((ctx.raw / sumDays) * 100).toFixed(1)}%` } }
+          }
+        }
+      });
+    }
+
+    function renderTimelineYear(year) {
+      document.getElementById('timeline-year-badge').textContent = `${year}`;
+      const matched = CAREERS.find(c => year >= c.startYear && year <= c.endYear) || CAREERS[CAREERS.length - 1];
+      document.getElementById('timeline-display').innerHTML = `
+        <div class="md:col-span-7 space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 shrink-0" style="background:${matched.color}"></span>
+            <span class="font-mono-spec text-xs text-[#4F4A43]">${matched.period}</span>
+          </div>
+          <h4 class="font-serif-jp text-lg font-bold text-[#181614]">${matched.name} — ${matched.headline}</h4>
+          <p class="text-xs text-[#4F4A43]">${matched.place}</p>
+          <p class="text-sm text-[#1F1D1A] leading-relaxed pt-1">${matched.detail}</p>
+        </div>
+        <div class="md:col-span-5 p-4 bg-[#FAF8F3] flex flex-col justify-between">
+          <div>
+            <p class="font-mono-spec text-[10px] uppercase tracking-widest text-[#1D3549] font-semibold mb-1.5">SOCIAL CONTEXT / 時代背景</p>
+            <p class="text-sm text-[#181614] leading-relaxed">${matched.social}</p>
+          </div>
+          <div class="mt-4 pt-2.5 border-t border-[#E6DFD3] flex items-center justify-between font-mono-spec text-xs">
+            <span class="text-[#7C756B]">DURATION</span>
+            <span class="font-bold text-[#B84B27]">${matched.days.toLocaleString()}日（${matched.duration}）</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function initTimeline() {
+      const slider = document.getElementById('timeline-slider');
+      const playBtn = document.getElementById('timeline-play-btn');
+      const playText = document.getElementById('timeline-play-text');
+
+      slider.addEventListener('input', () => renderTimelineYear(Number(slider.value)));
+      playBtn.addEventListener('click', () => {
+        if (timelineTimer) {
+          clearInterval(timelineTimer);
+          timelineTimer = null;
+          playText.textContent = 'PLAY';
+          return;
+        }
+        if (Number(slider.value) >= 2026) slider.value = 1984;
+        playText.textContent = 'PAUSE';
+        renderTimelineYear(Number(slider.value));
+        timelineTimer = setInterval(() => {
+          const next = Number(slider.value) + 1;
+          if (next > 2026) {
+            clearInterval(timelineTimer);
+            timelineTimer = null;
+            playText.textContent = 'PLAY';
+          } else {
+            slider.value = next;
+            renderTimelineYear(next);
+          }
+        }, 420);
+      });
+      renderTimelineYear(2026);
+    }
+
+    function initCareerList() {
+      const container = document.getElementById('career-list');
+      const sumDays = CAREERS.reduce((a, b) => a + b.days, 0);
+
+      container.innerHTML = CAREERS.map((c, i) => `
+        <button type="button" data-career-idx="${i}" class="career-row-btn w-full py-4 px-5 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-[#F4F0E8] transition-colors">
+          <div class="flex items-start sm:items-center gap-3.5">
+            <span class="font-mono-spec text-xs font-bold text-[#7C756B] w-5 shrink-0">${String(i + 1).padStart(2, '0')}</span>
+            <span class="w-2.5 h-2.5 mt-1.5 sm:mt-0 shrink-0" style="background:${c.color}"></span>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-serif-jp font-bold text-base text-[#181614]">${c.name}</span>
+                <span class="font-mono-spec text-[11px] text-[#7C756B]">${c.period}</span>
+              </div>
+              <p class="text-xs text-[#4F4A43] mt-0.5">${c.headline}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 pl-10 sm:pl-0 shrink-0">
+            <span class="font-mono-spec text-xs font-bold text-[#181614]">${c.days.toLocaleString()}日 <span class="font-normal text-[#7C756B]">(${((c.days / sumDays) * 100).toFixed(1)}%)</span></span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#181614]"></i>
+          </div>
+        </button>
+      `).join('');
+
+      container.querySelectorAll('.career-row-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const c = CAREERS[Number(btn.dataset.careerIdx)];
+          openModal(
+            `${c.period} ｜ ${c.days.toLocaleString()}日（${c.duration}）`,
+            c.name,
+            `
+              <p class="font-serif-jp font-bold text-[#1D3549] text-base">${c.headline}</p>
+              <p class="text-xs font-mono-spec text-[#4F4A43] bg-[#F4F0E8] px-3 py-2">場所・所属：${c.place}</p>
+              <p class="leading-loose text-[#181614]">${c.detail}</p>
+              <div class="pt-3 border-t border-[#E6DFD3] text-xs text-[#4F4A43]">
+                <strong class="text-[#181614]">当時の社会背景：</strong>${c.social}
+              </div>
+            `
+          );
+        });
+      });
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (quizStep < QUIZ_QUESTIONS.length) {
+        const qObj = QUIZ_QUESTIONS[quizStep];
+        container.innerHTML = `
+          <div class="mb-5">
+            <div class="h-1.5 w-full bg-[#EAE4D7] mb-3">
+              <div class="h-full bg-[#181614] transition-all duration-300" style="width:${(quizStep / QUIZ_QUESTIONS.length) * 100}%"></div>
+            </div>
+            <p class="font-serif-jp text-lg font-bold text-[#181614]">${qObj.q}</p>
+          </div>
+          <div class="grid grid-cols-1 gap-2">
+            ${qObj.options.map((opt, idx) => `
+              <button type="button" data-opt-idx="${idx}" class="quiz-opt-btn w-full text-left px-4 py-3.5 border border-[#DDD5C7] bg-[#F4F0E8] text-sm font-medium text-[#181614] hover:bg-[#181614] hover:text-[#FAF8F3] hover:border-[#181614] transition-colors flex items-center justify-between gap-2">
+                <span>${opt.label}</span>
+                <span class="font-mono-spec text-xs">→</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+        container.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            quizAnswers.push(qObj.options[Number(btn.dataset.optIdx)]);
+            quizStep += 1;
+            renderQuiz();
+          });
+        });
+      } else {
+        const tagCounts = {};
+        const storyVotes = {};
+        quizAnswers.forEach(a => {
+          tagCounts[a.tag] = (tagCounts[a.tag] || 0) + 1;
+          storyVotes[a.storyIdx] = (storyVotes[a.storyIdx] || 0) + 1;
+        });
+        const topTag = Object.keys(tagCounts).sort((a, b) => tagCounts[b] - tagCounts[a])[0] || 'craft';
+        const recStoryIdx = Number(Object.keys(storyVotes).sort((a, b) => storyVotes[b] - storyVotes[a])[0] || 0);
+        const recStory = STORIES[recStoryIdx];
+
+        const profiles = {
+          craft: { score: 86, label: '手を動かす現場×工夫の成分', msg: '制約の中から面白い形を生み出す「職人の手触り」が強く共鳴しています。' },
+          system: { score: 82, label: '全体設計×現場調整の成分', msg: '仕組みと現場のすき間を埋めて動かす「まとめ役・翻訳者」の成分が近いです。' },
+          design: { score: 84, label: '問いを立てて形にする成分', msg: '「これならどう見えるか？」と新しい価値を面白がる視点が重なっています。' },
+          biz: { score: 88, label: '外へ開き、縁をつなぐ成分', msg: '社外や地域の仲間を巻き込んで新しい場を作るエネルギーがぴったり合います。' }
+        };
+        const res = profiles[topTag];
+        const shareText = `手塚さんの『つくる』アーカイブで成分相性診断をしてみました！「${res.label}」が${res.score}%一致し、おすすめ記事は『${recStory.title}』でした。ぜひLinkedInでつながってください！`;
+
+        container.innerHTML = `
+          <div class="p-5 bg-[#F4F0E8] space-y-4">
+            <div class="flex items-baseline justify-between flex-wrap gap-2 border-b border-[#D6CFC2] pb-3">
+              <span class="font-mono-spec text-xs font-bold bg-[#B84B27] text-[#FAF8F3] px-2 py-0.5">${res.label}</span>
+              <span class="font-mono-spec text-2xl font-bold text-[#181614]">${res.score}% <span class="text-xs font-normal text-[#4F4A43]">MATCH</span></span>
+            </div>
+            <p class="text-sm text-[#181614] leading-relaxed">${res.msg}</p>
+
+            <div class="p-4 bg-[#FAF8F3]">
+              <p class="font-mono-spec text-[10px] uppercase tracking-widest text-[#1D3549] font-semibold">RECOMMENDED / あなたに読んでほしい一話</p>
+              <p class="font-serif-jp font-bold text-base text-[#181614] mt-1">${recStory.title}</p>
+              <button id="jump-rec-story-btn" type="button" class="mt-2 font-mono-spec text-xs font-bold text-[#B84B27] underline underline-offset-4 hover:text-[#181614]">
+                この記事をすぐ読む →
+              </button>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <a id="copy-match-linkedin-btn" href="https://www.linkedin.com/in/satoru-teduka/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2.5 bg-[#181614] text-[#FAF8F3] font-mono-spec text-xs tracking-wider hover:bg-[#B84B27] transition-colors">
+                結果をコピーしてLinkedInで話しかける
+              </a>
+              <button id="retry-quiz-btn" type="button" class="px-3.5 py-2.5 border border-[#CFC7B8] bg-[#FAF8F3] font-mono-spec text-xs text-[#181614] hover:bg-[#EAE4D7] transition-colors">
+                RETRY
+              </button>
+            </div>
+          </div>
+        `;
+        document.getElementById('jump-rec-story-btn').addEventListener('click', () => selectStory(recStoryIdx, true));
+        document.getElementById('copy-match-linkedin-btn').addEventListener('click', () => copyText(shareText, '挨拶メッセージをコピーしました（LinkedInが開きます）'));
+        document.getElementById('retry-quiz-btn').addEventListener('click', () => { quizStep = 0; quizAnswers = []; renderQuiz(); });
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function initActivities() {
+      const grid = document.getElementById('activities-grid');
+      grid.innerHTML = ACTIVITIES.map(a => `
+        <div class="p-5 bg-[#FAF8F3] flex flex-col justify-between gap-2">
+          <div>
+            <span class="font-mono-spec text-[10px] font-bold text-[#B84B27]">${a.no}</span>
+            <h3 class="font-serif-jp font-bold text-sm text-[#181614] mt-1">${a.title}</h3>
+            <p class="text-xs text-[#4F4A43] leading-relaxed mt-1.5">${a.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initHero();
+      selectStory(0, false);
+      initCharts();
+      initTimeline();
+      initCareerList();
+      renderQuiz();
+      initActivities();
+
+      document.getElementById('prev-story-btn').addEventListener('click', () => selectStory(currentStoryIdx - 1, true));
+      document.getElementById('next-story-btn').addEventListener('click', () => selectStory(currentStoryIdx + 1, true));
+      document.getElementById('copy-story-url-btn').addEventListener('click', () => {
+        const s = STORIES[currentStoryIdx];
+        copyText(`${s.title}\nhttps://ted-sted.github.io/TSUKURU_Archive_L/#${s.id}`, `「${s.num}」の共有リンクをコピーしました`);
+      });
+
+      document.getElementById('open-atm-story-btn').addEventListener('click', () => {
+        openModal(
+          'CASE STUDY / 1995 — 2012',
+          'コンビニATMは、店に届くだけでは動かない。',
+          `
+            <p class="font-serif-jp font-bold text-[#1D3549] text-base">1. 町工場で「店内設置モデル」を生み出し、大手IT企業と共同特許を取得（1995〜2005）</p>
+            <p class="leading-loose">小規模な板金町工場で、経営・経理以外のすべて（営業・提案・設計・製造・組立・納品・アフターフォロー）を担当。コンビニATM事業において「ATM＋キャビネット（運用周辺機器内蔵）」の店内設置モデルを開発し、大手IT企業と共同特許を取得して独占的シェアを獲得しました。</p>
+            <p class="font-serif-jp font-bold text-[#1D3549] text-base pt-2">2. 約3万件規模の導入スケジュールと工程調整に携わる（2009〜2012）</p>
+            <p class="leading-loose">のちに個人事業主として大手IT企業の事業所内プロジェクトルームに入り、コンビニATMを手掛ける企業の約3万件の店舗導入スケジュールを作成。電気工事、輸送経路、警備、店舗搬入、現地キッティング、現金装填まで、多くの工程と業者間調整を行いスムーズな導入を実現しました。</p>
+          `
+        );
+      });
+
+      document.getElementById('open-philosophy-btn').addEventListener('click', () => {
+        openModal(
+          'PHILOSOPHY / 基本理念・エッセイ',
+          'カリフォルニアロール 或いはナポリタンという「ものづくり」について',
+          `
+            <div class="flex flex-wrap gap-2 mb-3 font-mono-spec text-[11px]">
+              <span class="px-2 py-0.5 bg-[#181614] text-[#FAF8F3]">謙虚に真摯に</span>
+              <span class="px-2 py-0.5 bg-[#181614] text-[#FAF8F3]">常に新鮮であり続ける</span>
+              <span class="px-2 py-0.5 bg-[#B84B27] text-[#FAF8F3]">Like a California Roll</span>
+            </div>
+            <div class="font-serif-jp space-y-4 leading-loose text-[#181614]">
+              <p>何十年も前、私が町工場で働いていたころの話です。当時お付き合いのあった、世界の巨人と呼ばれていた企業の営業責任者から、こんな言葉を浴びせられました。</p>
+              <blockquote class="border-l-2 border-[#B84B27] pl-4 py-1 text-[#4F4A43] italic bg-[#F4F0E8]">
+                「お前らと俺たちを一緒にするな！<br />
+                お前らの描いているのは図面なんて呼べるものじゃない。<br />
+                やっていることは製造ってレベルじゃない。<br />
+                俺たちが生きているのは、そんなぬるい世界じゃないんだ」
+              </blockquote>
+              <p>じゃあ、なぜ私たちにものづくりを依頼するのか。安いからだけ？　でも世の中に出すときは、自分たちの銘板をしっかり貼っている。鼓舞してくれているのか、育てようとしているのか、あるいは愛なのか。</p>
+              <p>いろいろな思いが頭をよぎりつつも、「言われていることは現実だな」とも感じました。たしかに意識もレベルも低く、見えている世界も違う。そう言われても仕方がなかったのかもしれません。</p>
+              <p>あのときは本当に混乱しました。いまでも忘れられない言葉です。ただ、あれから長く仕事に携わるうちに、仕事の捉え方も少しずつ変化していきました。</p>
+              <p>いわゆるグローバル規模のものづくりの世界では、「大規模」であることが圧倒的に支持されます。けれど、ものづくりを料理にたとえるとどうでしょうか。</p>
+              <p>好きなレストランの一皿、実家で並ぶいつもの食事、家に帰って食べるごはん、腹が減って急いでさっと作る飯。どれも決して大規模ではないけれど「美味しい」はそこにちゃんとあります。結局のところ、美味しいは正義です。</p>
+              <p>大きなものづくりにも、小さなものづくりにも、それぞれ「自分が信じる絶対」や「自分なりの真ん中」という正義があります。慢心はもちろん論外ですが、誰もが「良いものを作りたい」「美味しいものを届けたい」と思っているはずです。だからこそ、お互いをリスペクトし合えるといいな、と私は感じています。</p>
+              <p>私が昔やっていた料理は、「洋食」と呼ばれるものでした。カテゴリーで言えば、フランス、中華、和食、イタリア……といった本流のどれでもなく、どこかに似ていて、どこにも属さない亜流の世界です。ある意味、町工場のものづくりにも似た立ち位置かもしれません。</p>
+              <p>ここで、少し分かりやすい例に置き換えて話を進めます。寿司が世界に広まり、アメリカでは「カリフォルニアロール」が生まれました。同世代の方は、その誕生や広がりをリアルタイムで見ていたと思います。</p>
+              <p>当時の日本では、寿司職人はおろか、多くの日本人がそれを笑いました。蟹かと思ったらカニカマ、胡瓜かと思ったらアボカド。海苔はなぜか内側に巻き、外には胡麻がふってある。「そんなん寿司じゃねぇだろう」と。ナポリタンなんてものを当たり前に食べているくせに！です。</p>
+              <p>実はこのカリフォルニアロールこそ、私自身のものづくりそのものだと思っています。いつも本道ではなかったし、本家から見れば認められにくい存在です。それでも、「美味しいカリフォルニアロールを食べたい」と思ってくれるお客さまは、たしかにいるのです。</p>
+              <p>私は、料理というものづくりから始まり、製造と呼ばれるさまざまな仕事まで、ずっと亜流の道を歩んできました。それでも、自分なりに真摯にものづくりと向き合ってきたつもりです。</p>
+              <p>あのお客さまの言葉に激しく揺さぶられた日があって、いまではこうした例えばなしとして語れるようになりました。</p>
+              <p class="font-bold">仕事には「端っこ」も「片隅」もありません。私たちが立っている場所こそが、いつだって自分たちの世界の真ん中です。そして、私たちのまわりは、いつもものづくりであふれています。</p>
+              <p>これからも、私なりのカリフォルニアロールを真剣に作り続けていきます。もし、いつもの味に少し飽きてしまったり、正攻法だけでは解けない壁にぶつかったときは、たまには脇道にそれて、私に声を掛けてください。</p>
+              <p class="font-bold text-[#B84B27]">美味しいカリフォルニアロールを用意して、お待ちしております。</p>
+            </div>
+          `
+        );
+      });
+
+      document.querySelectorAll('.audio-toggle-btn').forEach(btn => {
+        const targetId = btn.dataset.audioTarget;
+        const audio = document.getElementById(targetId);
+        if (!audio) return;
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('audio').forEach(a => {
+            if (a !== audio && !a.paused) a.pause();
+          });
+          if (audio.paused) {
+            audio.play().catch(() => showToast('下のプレイヤーの再生ボタンをお試しください'));
+          } else {
+            audio.pause();
+          }
+        });
+        audio.addEventListener('play', () => { btn.textContent = 'PAUSE'; });
+        audio.addEventListener('pause', () => { btn.textContent = 'PLAY'; });
+        audio.addEventListener('ended', () => { btn.textContent = 'PLAY'; });
+      });
+
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+      document.getElementById('detail-modal').addEventListener('click', (e) => { if (e.target.id === 'detail-modal') closeModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
